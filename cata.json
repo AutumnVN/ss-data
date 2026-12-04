@@ -17157,6 +17157,650 @@
                         ]
                     }
                 }
+            },
+            "319": {
+                "name": "Wrathbone Hunt Phase 19",
+                "icon": "zs_survivor_entrancepic_301",
+                "weakTo": [
+                    "Ignis",
+                    "Terra",
+                    "Lux"
+                ],
+                "resistTo": [
+                    "Aqua",
+                    "Ventus",
+                    "Umbra"
+                ],
+                "zone": {
+                    "1": {
+                        "name": "Zone 1",
+                        "weakTo": [
+                            "Ignis",
+                            "Terra"
+                        ],
+                        "monster": [
+                            {
+                                "name": "Wrath Waterfall Juggernaut",
+                                "icon": "monsterhead_50011XingXing_Water_L",
+                                "type": "Overlord",
+                                "boss": false,
+                                "weakTo": [
+                                    "Ignis",
+                                    "Terra"
+                                ],
+                                "resistTo": "Aqua",
+                                "stat": {
+                                    "HP": 3126602,
+                                    "ATK": 7535,
+                                    "DEF": 500,
+                                    "Hit Rate": "100%",
+                                    "Attack Speed": "100%",
+                                    "Aqua DMG": "100%",
+                                    "Ignis DMG": "100%",
+                                    "Terra DMG": "100%",
+                                    "Ventus DMG": "100%",
+                                    "Lux DMG": "100%",
+                                    "Umbra DMG": "100%",
+                                    "Mark DMG Taken": "100%",
+                                    "Resilience": 1875961,
+                                    "Aqua RES": 2000,
+                                    "Ignis RES": 750,
+                                    "Terra RES": 250,
+                                    "Ventus RES": 750,
+                                    "Lux RES": 250,
+                                    "Umbra RES": 750
+                                }
+                            },
+                            {
+                                "name": "Wrath Waterfall Juggernaut",
+                                "icon": "monsterhead_50011XingXing_Water_L",
+                                "type": "Overlord",
+                                "boss": true,
+                                "weakTo": [
+                                    "Ignis",
+                                    "Terra"
+                                ],
+                                "resistTo": "Aqua",
+                                "stat": {
+                                    "HP": 3126602,
+                                    "ATK": 7535,
+                                    "DEF": 500,
+                                    "Hit Rate": "100%",
+                                    "Attack Speed": "100%",
+                                    "Aqua DMG": "100%",
+                                    "Ignis DMG": "100%",
+                                    "Terra DMG": "100%",
+                                    "Ventus DMG": "100%",
+                                    "Lux DMG": "100%",
+                                    "Umbra DMG": "100%",
+                                    "Mark DMG Taken": "100%",
+                                    "Resilience": 1875961,
+                                    "Aqua RES": 2000,
+                                    "Ignis RES": 750,
+                                    "Terra RES": 750,
+                                    "Ventus RES": 750,
+                                    "Lux RES": 750,
+                                    "Umbra RES": 750
+                                }
+                            },
+                            {
+                                "name": "Steam Pot Hammer: Torrent",
+                                "icon": "monsterhead_10018GaoYaGuo_Water_L",
+                                "type": "Sentinel",
+                                "boss": false,
+                                "weakTo": [
+                                    "Ignis",
+                                    "Terra"
+                                ],
+                                "resistTo": "Aqua",
+                                "stat": {
+                                    "HP": 3126602,
+                                    "ATK": 7535,
+                                    "DEF": 500,
+                                    "Hit Rate": "100%",
+                                    "Attack Speed": "100%",
+                                    "Aqua DMG": "100%",
+                                    "Ignis DMG": "100%",
+                                    "Terra DMG": "100%",
+                                    "Ventus DMG": "100%",
+                                    "Lux DMG": "100%",
+                                    "Umbra DMG": "100%",
+                                    "Mark DMG Taken": "100%",
+                                    "Resilience": 1875961,
+                                    "Aqua RES": 2000,
+                                    "Ignis RES": 750,
+                                    "Terra RES": 250,
+                                    "Ventus RES": 750,
+                                    "Lux RES": 250,
+                                    "Umbra RES": 750
+                                }
+                            },
+                            {
+                                "name": "Megahand Enforcer: Torrent",
+                                "icon": "monsterhead_50001DaShou_Water_L",
+                                "type": "Elite",
+                                "boss": false,
+                                "weakTo": [
+                                    "Ignis",
+                                    "Terra"
+                                ],
+                                "resistTo": "Aqua",
+                                "stat": {
+                                    "HP": 458566,
+                                    "ATK": 7535,
+                                    "Hit Rate": "100%",
+                                    "Attack Speed": "100%",
+                                    "Aqua DMG": "100%",
+                                    "Ignis DMG": "100%",
+                                    "Terra DMG": "100%",
+                                    "Ventus DMG": "100%",
+                                    "Lux DMG": "100%",
+                                    "Umbra DMG": "100%",
+                                    "Mark DMG Taken": "100%",
+                                    "Aqua RES": 2000,
+                                    "Ignis RES": 750,
+                                    "Terra RES": 250,
+                                    "Ventus RES": 750,
+                                    "Lux RES": 250,
+                                    "Umbra RES": 750
+                                }
+                            },
+                            {
+                                "name": "Master Digger: Torrent",
+                                "icon": "monsterhead_50231JiXieBi_Water_L",
+                                "type": "Elite",
+                                "boss": false,
+                                "weakTo": [
+                                    "Ignis",
+                                    "Terra"
+                                ],
+                                "resistTo": "Aqua",
+                                "stat": {
+                                    "HP": 458566,
+                                    "ATK": 7535,
+                                    "Hit Rate": "100%",
+                                    "Attack Speed": "100%",
+                                    "Aqua DMG": "100%",
+                                    "Ignis DMG": "100%",
+                                    "Terra DMG": "100%",
+                                    "Ventus DMG": "100%",
+                                    "Lux DMG": "100%",
+                                    "Umbra DMG": "100%",
+                                    "Mark DMG Taken": "100%",
+                                    "Aqua RES": 2000,
+                                    "Ignis RES": 750,
+                                    "Terra RES": 250,
+                                    "Ventus RES": 750,
+                                    "Lux RES": 250,
+                                    "Umbra RES": 750
+                                }
+                            },
+                            {
+                                "name": "Gleeful Jar Spirit: Gust",
+                                "icon": "monsterhead_50261FengLing_Wind_L",
+                                "type": "Elite",
+                                "boss": false,
+                                "weakTo": [
+                                    "Ignis",
+                                    "Terra"
+                                ],
+                                "resistTo": "Ventus",
+                                "stat": {
+                                    "HP": 108387,
+                                    "ATK": 7535,
+                                    "Hit Rate": "100%",
+                                    "Attack Speed": "100%",
+                                    "Aqua DMG": "100%",
+                                    "Ignis DMG": "100%",
+                                    "Terra DMG": "100%",
+                                    "Ventus DMG": "100%",
+                                    "Lux DMG": "100%",
+                                    "Umbra DMG": "100%",
+                                    "Mark DMG Taken": "100%",
+                                    "Aqua RES": 750,
+                                    "Ignis RES": 250,
+                                    "Terra RES": 750,
+                                    "Ventus RES": 2000,
+                                    "Lux RES": 750,
+                                    "Umbra RES": 250
+                                }
+                            },
+                            {
+                                "name": "Glopo: Torrent",
+                                "icon": "monsterhead_50061XiaoShiLaiMu_Water_L",
+                                "type": "Normal",
+                                "boss": false,
+                                "weakTo": [
+                                    "Ignis",
+                                    "Terra"
+                                ],
+                                "resistTo": "Aqua",
+                                "stat": {
+                                    "HP": 135486,
+                                    "ATK": 7535,
+                                    "Hit Rate": "100%",
+                                    "Attack Speed": "100%",
+                                    "Aqua DMG": "100%",
+                                    "Ignis DMG": "100%",
+                                    "Terra DMG": "100%",
+                                    "Ventus DMG": "100%",
+                                    "Lux DMG": "100%",
+                                    "Umbra DMG": "100%",
+                                    "Mark DMG Taken": "100%",
+                                    "Aqua RES": 2000,
+                                    "Ignis RES": 750,
+                                    "Terra RES": 250,
+                                    "Ventus RES": 750,
+                                    "Lux RES": 250,
+                                    "Umbra RES": 750
+                                }
+                            },
+                            {
+                                "name": "Projectile Striker: Gust",
+                                "icon": "monsterhead_50051DanZhuTouShou_Wind_L",
+                                "type": "Normal",
+                                "boss": false,
+                                "weakTo": [
+                                    "Ignis",
+                                    "Terra"
+                                ],
+                                "resistTo": "Ventus",
+                                "stat": {
+                                    "HP": 108387,
+                                    "ATK": 7535,
+                                    "Hit Rate": "100%",
+                                    "Attack Speed": "100%",
+                                    "Aqua DMG": "100%",
+                                    "Ignis DMG": "100%",
+                                    "Terra DMG": "100%",
+                                    "Ventus DMG": "100%",
+                                    "Lux DMG": "100%",
+                                    "Umbra DMG": "100%",
+                                    "Mark DMG Taken": "100%",
+                                    "Aqua RES": 750,
+                                    "Ignis RES": 250,
+                                    "Terra RES": 750,
+                                    "Ventus RES": 2000,
+                                    "Lux RES": 750,
+                                    "Umbra RES": 250
+                                }
+                            },
+                            {
+                                "name": "Jumping Sharky: Gust",
+                                "icon": "monsterhead_50151PoShuiGuai_Wind_L",
+                                "type": "Normal",
+                                "boss": false,
+                                "weakTo": [
+                                    "Ignis",
+                                    "Terra"
+                                ],
+                                "resistTo": "Ventus",
+                                "stat": {
+                                    "HP": 108387,
+                                    "ATK": 7535,
+                                    "Hit Rate": "100%",
+                                    "Attack Speed": "100%",
+                                    "Aqua DMG": "100%",
+                                    "Ignis DMG": "100%",
+                                    "Terra DMG": "100%",
+                                    "Ventus DMG": "100%",
+                                    "Lux DMG": "100%",
+                                    "Umbra DMG": "100%",
+                                    "Mark DMG Taken": "100%",
+                                    "Aqua RES": 750,
+                                    "Ignis RES": 250,
+                                    "Terra RES": 750,
+                                    "Ventus RES": 2000,
+                                    "Lux RES": 750,
+                                    "Umbra RES": 250
+                                }
+                            },
+                            {
+                                "name": "Steam Pot Hammer: Torrent",
+                                "icon": "monsterhead_10018GaoYaGuo_Water_L",
+                                "type": "Normal",
+                                "boss": false,
+                                "weakTo": [
+                                    "Ignis",
+                                    "Terra"
+                                ],
+                                "resistTo": "Aqua",
+                                "stat": {
+                                    "HP": 135486,
+                                    "ATK": 7535,
+                                    "Hit Rate": "100%",
+                                    "Attack Speed": "100%",
+                                    "Aqua DMG": "100%",
+                                    "Ignis DMG": "100%",
+                                    "Terra DMG": "100%",
+                                    "Ventus DMG": "100%",
+                                    "Lux DMG": "100%",
+                                    "Umbra DMG": "100%",
+                                    "Mark DMG Taken": "100%",
+                                    "Aqua RES": 2000,
+                                    "Ignis RES": 750,
+                                    "Terra RES": 250,
+                                    "Ventus RES": 750,
+                                    "Lux RES": 250,
+                                    "Umbra RES": 750
+                                }
+                            }
+                        ]
+                    },
+                    "2": {
+                        "name": "Zone 2",
+                        "weakTo": [
+                            "Ignis",
+                            "Lux"
+                        ],
+                        "monster": [
+                            {
+                                "name": "Gauntlet of Swift Wind",
+                                "icon": "monsterhead_13061XiaoGaoDa_Wind_L",
+                                "type": "Overlord",
+                                "boss": true,
+                                "weakTo": [
+                                    "Ignis",
+                                    "Lux"
+                                ],
+                                "resistTo": "Ventus",
+                                "stat": {
+                                    "HP": 4611692,
+                                    "ATK": 7535,
+                                    "DEF": 500,
+                                    "Hit Rate": "100%",
+                                    "Attack Speed": "100%",
+                                    "Aqua DMG": "100%",
+                                    "Ignis DMG": "100%",
+                                    "Terra DMG": "100%",
+                                    "Ventus DMG": "100%",
+                                    "Lux DMG": "100%",
+                                    "Umbra DMG": "100%",
+                                    "Mark DMG Taken": "100%",
+                                    "Resilience": 2767015,
+                                    "Aqua RES": 750,
+                                    "Ignis RES": 750,
+                                    "Terra RES": 750,
+                                    "Ventus RES": 2000,
+                                    "Lux RES": 750,
+                                    "Umbra RES": 750
+                                }
+                            },
+                            {
+                                "name": "Magishark: Gust",
+                                "icon": "monsterhead_50020ShaYuFaShi_Wind_L",
+                                "type": "Sentinel",
+                                "boss": false,
+                                "weakTo": [
+                                    "Ignis",
+                                    "Lux"
+                                ],
+                                "resistTo": "Ventus",
+                                "stat": {
+                                    "HP": 4611692,
+                                    "ATK": 7535,
+                                    "DEF": 500,
+                                    "Hit Rate": "100%",
+                                    "Attack Speed": "100%",
+                                    "Aqua DMG": "100%",
+                                    "Ignis DMG": "100%",
+                                    "Terra DMG": "100%",
+                                    "Ventus DMG": "100%",
+                                    "Lux DMG": "100%",
+                                    "Umbra DMG": "100%",
+                                    "Mark DMG Taken": "100%",
+                                    "Resilience": 2767015,
+                                    "Aqua RES": 750,
+                                    "Ignis RES": 750,
+                                    "Terra RES": 750,
+                                    "Ventus RES": 2000,
+                                    "Lux RES": 750,
+                                    "Umbra RES": 750
+                                }
+                            },
+                            {
+                                "name": "Megahand Enforcer: Gust",
+                                "icon": "monsterhead_50001DaShou_Wind_L",
+                                "type": "Elite",
+                                "boss": false,
+                                "weakTo": [
+                                    "Ignis",
+                                    "Lux"
+                                ],
+                                "resistTo": "Ventus",
+                                "stat": {
+                                    "HP": 676380,
+                                    "ATK": 7535,
+                                    "Hit Rate": "100%",
+                                    "Attack Speed": "100%",
+                                    "Aqua DMG": "100%",
+                                    "Ignis DMG": "100%",
+                                    "Terra DMG": "100%",
+                                    "Ventus DMG": "100%",
+                                    "Lux DMG": "100%",
+                                    "Umbra DMG": "100%",
+                                    "Mark DMG Taken": "100%",
+                                    "Aqua RES": 750,
+                                    "Ignis RES": 750,
+                                    "Terra RES": 750,
+                                    "Ventus RES": 2000,
+                                    "Lux RES": 750,
+                                    "Umbra RES": 750
+                                }
+                            },
+                            {
+                                "name": "Spear-Wielding Attendant: Shadow",
+                                "icon": "monsterhead_50201WeiBing_Dark_L",
+                                "type": "Elite",
+                                "boss": false,
+                                "weakTo": [
+                                    "Ignis",
+                                    "Lux"
+                                ],
+                                "resistTo": "Umbra",
+                                "stat": {
+                                    "HP": 676380,
+                                    "ATK": 7535,
+                                    "Hit Rate": "100%",
+                                    "Attack Speed": "100%",
+                                    "Aqua DMG": "100%",
+                                    "Ignis DMG": "100%",
+                                    "Terra DMG": "100%",
+                                    "Ventus DMG": "100%",
+                                    "Lux DMG": "100%",
+                                    "Umbra DMG": "100%",
+                                    "Mark DMG Taken": "100%",
+                                    "Aqua RES": 750,
+                                    "Ignis RES": 750,
+                                    "Terra RES": 750,
+                                    "Ventus RES": 750,
+                                    "Lux RES": 750,
+                                    "Umbra RES": 2000
+                                }
+                            },
+                            {
+                                "name": "Whimagus: Shadow",
+                                "icon": "monsterhead_50041XiaoFa_Dark_L",
+                                "type": "Normal",
+                                "boss": false,
+                                "weakTo": [
+                                    "Ignis",
+                                    "Lux"
+                                ],
+                                "resistTo": "Umbra",
+                                "stat": {
+                                    "HP": 159869,
+                                    "ATK": 7535,
+                                    "Hit Rate": "100%",
+                                    "Attack Speed": "100%",
+                                    "Aqua DMG": "100%",
+                                    "Ignis DMG": "100%",
+                                    "Terra DMG": "100%",
+                                    "Ventus DMG": "100%",
+                                    "Lux DMG": "100%",
+                                    "Umbra DMG": "100%",
+                                    "Mark DMG Taken": "100%",
+                                    "Aqua RES": 750,
+                                    "Ignis RES": 750,
+                                    "Terra RES": 750,
+                                    "Ventus RES": 750,
+                                    "Lux RES": 750,
+                                    "Umbra RES": 2000
+                                }
+                            },
+                            {
+                                "name": "Cursipot: Gust",
+                                "icon": "monsterhead_50091GuanZi_Wind_L",
+                                "type": "Normal",
+                                "boss": false,
+                                "weakTo": [
+                                    "Ignis",
+                                    "Lux"
+                                ],
+                                "resistTo": "Ventus",
+                                "stat": {
+                                    "HP": 199840,
+                                    "ATK": 7535,
+                                    "Hit Rate": "100%",
+                                    "Attack Speed": "100%",
+                                    "Aqua DMG": "100%",
+                                    "Ignis DMG": "100%",
+                                    "Terra DMG": "100%",
+                                    "Ventus DMG": "100%",
+                                    "Lux DMG": "100%",
+                                    "Umbra DMG": "100%",
+                                    "Mark DMG Taken": "100%",
+                                    "Aqua RES": 750,
+                                    "Ignis RES": 750,
+                                    "Terra RES": 750,
+                                    "Ventus RES": 2000,
+                                    "Lux RES": 750,
+                                    "Umbra RES": 750
+                                }
+                            },
+                            {
+                                "name": "Grumblegeist: Gust",
+                                "icon": "monsterhead_50191ZhongGuanZi_Wind_L",
+                                "type": "Normal",
+                                "boss": false,
+                                "weakTo": [
+                                    "Ignis",
+                                    "Lux"
+                                ],
+                                "resistTo": "Ventus",
+                                "stat": {
+                                    "HP": 199840,
+                                    "ATK": 7535,
+                                    "Hit Rate": "100%",
+                                    "Attack Speed": "100%",
+                                    "Aqua DMG": "100%",
+                                    "Ignis DMG": "100%",
+                                    "Terra DMG": "100%",
+                                    "Ventus DMG": "100%",
+                                    "Lux DMG": "100%",
+                                    "Umbra DMG": "100%",
+                                    "Mark DMG Taken": "100%",
+                                    "Aqua RES": 750,
+                                    "Ignis RES": 750,
+                                    "Terra RES": 750,
+                                    "Ventus RES": 2000,
+                                    "Lux RES": 750,
+                                    "Umbra RES": 750
+                                }
+                            },
+                            {
+                                "name": "Crispy Hooves: Shadow",
+                                "icon": "monsterhead_50551CanCha_Dark_L",
+                                "type": "Normal",
+                                "boss": false,
+                                "weakTo": [
+                                    "Ignis",
+                                    "Lux"
+                                ],
+                                "resistTo": "Umbra",
+                                "stat": {
+                                    "HP": 541102,
+                                    "ATK": 7535,
+                                    "Hit Rate": "100%",
+                                    "Attack Speed": "100%",
+                                    "Aqua DMG": "100%",
+                                    "Ignis DMG": "100%",
+                                    "Terra DMG": "100%",
+                                    "Ventus DMG": "100%",
+                                    "Lux DMG": "100%",
+                                    "Umbra DMG": "100%",
+                                    "Mark DMG Taken": "100%",
+                                    "Aqua RES": 750,
+                                    "Ignis RES": 750,
+                                    "Terra RES": 750,
+                                    "Ventus RES": 750,
+                                    "Lux RES": 750,
+                                    "Umbra RES": 2000
+                                }
+                            },
+                            {
+                                "name": "Steam Pot Hammer: Gust",
+                                "icon": "monsterhead_10018GaoYaGuo_Wind_L",
+                                "type": "Normal",
+                                "boss": false,
+                                "weakTo": [
+                                    "Ignis",
+                                    "Lux"
+                                ],
+                                "resistTo": "Ventus",
+                                "stat": {
+                                    "HP": 199840,
+                                    "ATK": 7535,
+                                    "Hit Rate": "100%",
+                                    "Attack Speed": "100%",
+                                    "Aqua DMG": "100%",
+                                    "Ignis DMG": "100%",
+                                    "Terra DMG": "100%",
+                                    "Ventus DMG": "100%",
+                                    "Lux DMG": "100%",
+                                    "Umbra DMG": "100%",
+                                    "Mark DMG Taken": "100%",
+                                    "Aqua RES": 750,
+                                    "Ignis RES": 750,
+                                    "Terra RES": 750,
+                                    "Ventus RES": 2000,
+                                    "Lux RES": 750,
+                                    "Umbra RES": 750
+                                }
+                            },
+                            {
+                                "name": "Magishark: Gust",
+                                "icon": "monsterhead_50020ShaYuFaShi_Wind_L",
+                                "type": "Normal",
+                                "boss": false,
+                                "weakTo": [
+                                    "Ignis",
+                                    "Lux"
+                                ],
+                                "resistTo": "Ventus",
+                                "stat": {
+                                    "HP": 541102,
+                                    "ATK": 7535,
+                                    "Hit Rate": "100%",
+                                    "Attack Speed": "100%",
+                                    "Aqua DMG": "100%",
+                                    "Ignis DMG": "100%",
+                                    "Terra DMG": "100%",
+                                    "Ventus DMG": "100%",
+                                    "Lux DMG": "100%",
+                                    "Umbra DMG": "100%",
+                                    "Mark DMG Taken": "100%",
+                                    "Aqua RES": 750,
+                                    "Ignis RES": 750,
+                                    "Terra RES": 750,
+                                    "Ventus RES": 2000,
+                                    "Lux RES": 750,
+                                    "Umbra RES": 750
+                                }
+                            }
+                        ]
+                    }
+                }
             }
         }
     }

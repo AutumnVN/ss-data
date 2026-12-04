@@ -69,6 +69,15 @@
         "125322301",
         "125322302"
       ],
+      "512103": [
+        "121310301"
+      ],
+      "512105": [
+        "121310501"
+      ],
+      "512107": [
+        "121310701"
+      ],
       "513905": [
         "139400302",
         "139543302"
@@ -134,6 +143,17 @@
         "125320001",
         "125320002"
       ],
+      "121": [
+        "121100001",
+        "121100002",
+        "121100003",
+        "121100004",
+        "121310001",
+        "121310002",
+        "121310003",
+        "121320002",
+        "121310301"
+      ],
       "117": [
         "117000001",
         "117400001",
@@ -180,6 +200,15 @@
     }
   },
   "notes": {
+    "121310301": [
+      "Conditional hit damage: only when Crimson Flurry (512103) is active"
+    ],
+    "121310501": [
+      "Conditional hit damage: only when Hexblade Tempering (512105) is active"
+    ],
+    "121310701": [
+      "Conditional hit damage: only when Emberheat Pursuit (512107) is active"
+    ],
     "130522001": [
       "Conditional hit damage: only when Arrowfall Reckoning (513022) is active"
     ],
@@ -11385,6 +11414,646 @@
             {
               "type": "perk",
               "value": "512313",
+              "negated": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "CommonHelper_12101",
+      "method": "AddFireVanguardHuaLingBuff_P29",
+      "line": 1247265,
+      "sink": "AddBuff",
+      "argument": "12129001",
+      "values": [
+        {
+          "value": "12129001",
+          "conditions": [
+            {
+              "type": "perk",
+              "value": "512129",
+              "negated": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "ParallelScript",
+      "method": "OnSelfDamaged",
+      "line": 1247391,
+      "sink": "AddBuff",
+      "argument": "12142001",
+      "values": [
+        {
+          "value": "12142001",
+          "conditions": [
+            {
+              "type": "perk",
+              "value": "512142",
+              "negated": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "ParallelScript",
+      "method": "ShootTracingBullets_P43",
+      "line": 1247490,
+      "sink": "Shoot",
+      "argument": "\u0022Bullet_12101_Ultra_Sub_Bezier_P43\u0022",
+      "values": [
+        {
+          "value": "Bullet_12101_Ultra_Sub_Bezier_P43",
+          "conditions": [
+            {
+              "type": "perk",
+              "value": "512143",
+              "negated": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "ParallelScript",
+      "method": "ShootTracingBullets_P43",
+      "line": 1247499,
+      "sink": "Shoot",
+      "argument": "\u0022Bullet_12101_Ultra_Sub_Bezier_P43\u0022",
+      "values": [
+        {
+          "value": "Bullet_12101_Ultra_Sub_Bezier_P43",
+          "conditions": [
+            {
+              "type": "perk",
+              "value": "512143",
+              "negated": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "SkillScript_Ultra",
+      "method": "OnCustomEvent",
+      "line": 1247949,
+      "sink": "AddBuff",
+      "argument": "12141001",
+      "values": [
+        {
+          "value": "12141001",
+          "conditions": [
+            {
+              "type": "perk",
+              "value": "512141",
+              "negated": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "SkillScript_Ultra",
+      "method": "OnCustomEvent",
+      "line": 1247957,
+      "sink": "AddBuff",
+      "argument": "12142011",
+      "values": [
+        {
+          "value": "12142011",
+          "conditions": [
+            {
+              "type": "perk",
+              "value": "512142",
+              "negated": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "ParallelScript_MainControl",
+      "method": "OnEnable",
+      "line": 1248558,
+      "sink": "AddBuff",
+      "argument": "12111001",
+      "values": [
+        {
+          "value": "12111001",
+          "conditions": [
+            {
+              "type": "perk",
+              "value": "512111",
+              "negated": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "ParallelScript_MainControl",
+      "method": "OnEnable",
+      "line": 1248561,
+      "sink": "AddBuff",
+      "argument": "12111101",
+      "values": [
+        {
+          "value": "12111101",
+          "conditions": [
+            {
+              "type": "perk",
+              "value": "512111",
+              "negated": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "ParallelScript_MainControl",
+      "method": "OnCastSkillEnd_P12",
+      "line": 1248609,
+      "sink": "AddBuff",
+      "argument": "12112001",
+      "values": [
+        {
+          "value": "12112001",
+          "conditions": [
+            {
+              "type": "perk",
+              "value": "512112",
+              "negated": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "ParallelScript_MainControl",
+      "method": "OnSelfDamaged",
+      "line": 1248658,
+      "sink": "AddBuff",
+      "argument": "12106001",
+      "values": [
+        {
+          "value": "12106001",
+          "conditions": [
+            {
+              "type": "perk",
+              "value": "512106",
+              "negated": false
+            },
+            {
+              "type": "element",
+              "value": "FE",
+              "negated": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "ParallelScript_MainControl",
+      "method": "OnSelfDamaged",
+      "line": 1248668,
+      "sink": "AddBuff",
+      "argument": "12109001",
+      "values": [
+        {
+          "value": "12109001",
+          "conditions": [
+            {
+              "type": "perk",
+              "value": "512109",
+              "negated": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "SkillScript_Skill_Enhance_MainControl",
+      "method": "OnCustomEvent",
+      "line": 1248913,
+      "sink": "AddBuff",
+      "argument": "12104001",
+      "values": [
+        {
+          "value": "12104001",
+          "conditions": [
+            {
+              "type": "perk",
+              "value": "512104",
+              "negated": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "ParallelScript_Support",
+      "method": "OnEnable",
+      "line": 1249999,
+      "sink": "AddBuff",
+      "argument": "12131001",
+      "values": [
+        {
+          "value": "12131001",
+          "conditions": [
+            {
+              "type": "perk",
+              "value": "512131",
+              "negated": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "ParallelScript_Support",
+      "method": "OnEnable",
+      "line": 1250002,
+      "sink": "AddBuff",
+      "argument": "12131101",
+      "values": [
+        {
+          "value": "12131101",
+          "conditions": [
+            {
+              "type": "perk",
+              "value": "512131",
+              "negated": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "ParallelScript_Support",
+      "method": "OnGetBuff",
+      "line": 1250060,
+      "sink": "AddBuff",
+      "argument": "12127001",
+      "values": [
+        {
+          "value": "12127001",
+          "conditions": [
+            {
+              "type": "perk",
+              "value": "512127",
+              "negated": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "ParallelScript_Support",
+      "method": "RefreshYangYiFullBuff_P25",
+      "line": 1250155,
+      "sink": "AddBuff",
+      "argument": "12121101",
+      "values": [
+        {
+          "value": "12121101",
+          "conditions": [
+            {
+              "type": "perk",
+              "value": "512125",
+              "negated": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "ParallelScript_Support",
+      "method": "AddYangYiWhileMarked_P22",
+      "line": 1250200,
+      "sink": "AddBuff",
+      "argument": "buffID",
+      "values": [
+        {
+          "value": "12121002",
+          "conditions": [
+            {
+              "type": "perk",
+              "value": "512125",
+              "negated": false
+            }
+          ]
+        },
+        {
+          "value": "12121001",
+          "conditions": [
+            {
+              "type": "perk",
+              "value": "512125",
+              "negated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "ParallelScript_Support",
+      "method": "ShootSupBullets",
+      "line": 1250322,
+      "sink": "Shoot",
+      "argument": "bulletAlias",
+      "values": [
+        {
+          "value": "Bullet_12101_Skill_Sup_P21",
+          "conditions": [
+            {
+              "type": "perk",
+              "value": "512121",
+              "negated": false
+            }
+          ]
+        },
+        {
+          "value": "Bullet_12101_Skill_Sup",
+          "conditions": [
+            {
+              "type": "perk",
+              "value": "512121",
+              "negated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "ParallelScript_Support",
+      "method": "ShootSupBullets",
+      "line": 1250327,
+      "sink": "Shoot",
+      "argument": "bulletAlias",
+      "values": [
+        {
+          "value": "Bullet_12101_Skill_Sup_P21",
+          "conditions": [
+            {
+              "type": "perk",
+              "value": "512121",
+              "negated": false
+            }
+          ]
+        },
+        {
+          "value": "Bullet_12101_Skill_Sup",
+          "conditions": [
+            {
+              "type": "perk",
+              "value": "512121",
+              "negated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "ParallelScript_Support",
+      "method": "OnSelfDamaged",
+      "line": 1250348,
+      "sink": "AddBuff",
+      "argument": "12125001",
+      "values": [
+        {
+          "value": "12125001",
+          "conditions": [
+            {
+              "type": "perk",
+              "value": "512125",
+              "negated": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "ParallelScript_Support",
+      "method": "OnSelfDamaged",
+      "line": 1250352,
+      "sink": "AddBuff",
+      "argument": "12126001",
+      "values": [
+        {
+          "value": "12126001",
+          "conditions": [
+            {
+              "type": "perk",
+              "value": "512126",
+              "negated": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "ParallelScript_Support",
+      "method": "OnSelfDamaged",
+      "line": 1250356,
+      "sink": "AddBuff",
+      "argument": "12128101",
+      "values": [
+        {
+          "value": "12128101",
+          "conditions": [
+            {
+              "type": "perk",
+              "value": "512128",
+              "negated": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "ParallelScript_Support",
+      "method": "OnSelfDamaged",
+      "line": 1250360,
+      "sink": "AddBuff",
+      "argument": "12130101",
+      "values": [
+        {
+          "value": "12130101",
+          "conditions": [
+            {
+              "type": "perk",
+              "value": "512130",
+              "negated": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "ParallelScript_Support",
+      "method": "OnReceiveDamage",
+      "line": 1250387,
+      "sink": "AddBuff",
+      "argument": "12130001",
+      "values": [
+        {
+          "value": "12130001",
+          "conditions": [
+            {
+              "type": "perk",
+              "value": "512130",
+              "negated": false
+            },
+            {
+              "type": "damageType",
+              "value": "NORMAL",
+              "negated": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "ParallelScript_Support",
+      "method": "OnReceiveDamage",
+      "line": 1250395,
+      "sink": "AddBuff",
+      "argument": "buffID",
+      "values": [
+        {
+          "value": "12121002",
+          "conditions": [
+            {
+              "type": "perk",
+              "value": "512121",
+              "negated": false
+            },
+            {
+              "type": "perk",
+              "value": "512125",
+              "negated": false
+            }
+          ]
+        },
+        {
+          "value": "12121001",
+          "conditions": [
+            {
+              "type": "perk",
+              "value": "512121",
+              "negated": false
+            },
+            {
+              "type": "perk",
+              "value": "512125",
+              "negated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "ParallelScript_Support",
+      "method": "OnElementMarkTrigger",
+      "line": 1250440,
+      "sink": "AddBuff",
+      "argument": "12133001",
+      "values": [
+        {
+          "value": "12133001",
+          "conditions": [
+            {
+              "type": "perk",
+              "value": "512133",
+              "negated": false
+            },
+            {
+              "type": "element",
+              "value": "FE",
+              "negated": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "ParallelScript_Support",
+      "method": "OnElementMarkTrigger",
+      "line": 1250447,
+      "sink": "AddBuff",
+      "argument": "12128001",
+      "values": [
+        {
+          "value": "12128001",
+          "conditions": [
+            {
+              "type": "perk",
+              "value": "512128",
+              "negated": false
+            },
+            {
+              "type": "element",
+              "value": "FE",
+              "negated": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "ParallelScript_Support",
+      "method": "OnElementMarkTrigger",
+      "line": 1250460,
+      "sink": "AddBuff",
+      "argument": "12127101",
+      "values": [
+        {
+          "value": "12127101",
+          "conditions": [
+            {
+              "type": "perk",
+              "value": "512127",
+              "negated": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "SkillScript_Skill_Support",
+      "method": "OnCustomEvent",
+      "line": 1250545,
+      "sink": "AddBuff",
+      "argument": "12122001",
+      "values": [
+        {
+          "value": "12122001",
+          "conditions": [
+            {
+              "type": "perk",
+              "value": "512122",
+              "negated": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "SkillScript_StrongStab_Support",
+      "method": "OnCustomEvent",
+      "line": 1250721,
+      "sink": "AddBuff",
+      "argument": "12123001",
+      "values": [
+        {
+          "value": "12123001",
+          "conditions": [
+            {
+              "type": "perk",
+              "value": "512123",
               "negated": false
             }
           ]
