@@ -11,7 +11,7 @@ if (!existsSync(HIT_SOURCE_FILE)) {
 
 const NOTE_FILE = `${__dirname}/note.json`;
 const HOTFIX_FILE = `${__dirname}/hotfix/out/Hotfix.decompiled.cs`;
-const AVATAR_URL = 'https://raw.githubusercontent.com/AutumnVN/ssassets/refs/heads/main/export/assets/assetbundles/icon/datingeventcg/DatingSPCG_156302.webp';
+const AVATAR_URL = 'https://autumnvn.pages.dev/stelladb.avif';
 const ACTIVE_COLOR = 0x66ff99;
 const INACTIVE_COLOR = 0xff9966;
 
