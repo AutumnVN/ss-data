@@ -206,7 +206,11 @@ async function main() {
                 desc: '',
                 star: 0,
                 element: LANG_UITEXT[`UIText.T_Element_Attr_${hotfix[id].element}.1`],
-                class: LANG_UITEXT[`UIText.Char_JobClass_${hotfix[id].class}.1`],
+                class: hotfix[id].class === 1
+                    ? 'Van/Ver'
+                    : hotfix[id].class
+                      ? LANG_UITEXT[`UIText.Char_JobClass_${hotfix[id].class}.1`]
+                      : undefined,
                 attackType: '',
                 style: '',
                 force: '',

@@ -107,32 +107,67 @@ const HITDAMAGE_PARAM = /^\s*(?:public|private|protected|internal)[\w\s<>\[\],.?
 const CALL_WITH_ID = /\b(\w+)\s*\(/g;
 const NO_DAMAGE_METHOD = 'OnReceiveNoDamage';
 const CHARACTER_NAMESPACE = /^namespace AIScript\.Character\._(\d{3})01/;
+const CHARACTER_NAMESPACE_EXACT = /^AIScript\.Character\._(\d{3})01$/;
 const SUMMON_ATTR_ASSIGN = /summonAttrType\s*=\s*SummonAttrType\.(\w+)/;
 const SUMMON_ATTR_PERCENT_ASSIGN = /attrPercent\s*=\s*(\w+|\d+)/;
 const SUMMON_CFG_REF = /(\w+)\.summonCfg\w*/;
 const INT_DECL = /^\s*(?:(?:public|private|protected|internal)\s+)?(?:static\s+)?(?:readonly\s+)?int\s+(\w+)\s*=\s*(\d+)\s*;/;
+const TEST_METHOD = /^\s*(?:public|private|protected|internal)\s+(?:static\s+)?(?:virtual\s+)?(?:override\s+)?(?:[\w<>\[\],.]+\s+)?Test\w*\s*\(/;
 
 const potentialByChar = {};
 for (const potential of Object.values(POTENTIAL)) {
     potentialByChar[`${potential.CharId}_${potential.Id % 100}`] = potential.Id;
 }
 
+function stripTestMethods(block) {
+    const lines = block.split(/\r?\n/);
+    const kept = [];
+
+    for (let i = 0; i < lines.length; i++) {
+        if (!TEST_METHOD.test(lines[i])) {
+            kept.push(lines[i]);
+            continue;
+        }
+
+        let depth = 0;
+        let body = false;
+        for (; i < lines.length; i++) {
+            for (const char of lines[i]) {
+                if (char === '{') {
+                    depth++;
+                    body = true;
+                } else if (char === '}') {
+                    depth--;
+                }
+            }
+            if (body && depth === 0) break;
+        }
+        kept.push('');
+    }
+
+    return kept.join('\n');
+}
+
 function parse(block) {
+    block = stripTestMethods(block);
     const elements = new Set();
     for (const [, code] of block.matchAll(/\belementType\.([A-Z]{2})\b/g)) {
         if (ELEMENTS[code]) elements.add(ELEMENTS[code]);
     }
     for (const [, value] of block.matchAll(ELEMENT_CODES)) elements.add(+value);
-    for (const [, name] of block.matchAll(/\bCommonDefine\.(Water|Fire|Land|Earth|Wind|Air|Light|Dark)(?![A-Za-z])/g)) {
+    for (const [, name] of block.matchAll(/\bCommonDefine\.(Water|Fire|Land|Earth|Wind|Air|Light|Dark)(?:Mark\d*)?(?![A-Za-z])/g)) {
         elements.add(ELEMENTS_BY_NAME[name]);
     }
 
-    const proc = block.includes('TriggerElementMarkEvent');
-    const apply = /[^0-9][1-6]011[^0-9]/.test(block);
+    const appliesMark =
+        /AddBuff\(\s*[1-6]011\b/.test(block) ||
+        [...block.matchAll(/\bint\s+(\w+)\s*=\s*[1-6]011\s*;/g)].some(([, name]) => (block.match(new RegExp(`\\b${name}\\b`, 'g')) || []).length > 1) ||
+        /CheckHitByTag\([^;]*damageTag_Add(?:Water|Fire|Wind|Light|Dark|Earth|Land)Mark\b/.test(block);
+    const triggersMark = block.includes('TriggerElementMarkEvent');
 
     return {
         element: elements.size === 1 ? [...elements][0] : 0,
-        class: proc ? (apply ? 2 : 1) : (apply ? 3 : 0),
+        class: triggersMark ? (appliesMark ? 2 : 1) : (appliesMark ? 3 : 0),
     };
 }
 
@@ -291,29 +326,38 @@ function getHotfixJointDrillBuffs(prefix) {
 }
 
 async function getHotfixData() {
-    const lines = getSource().split(/\r?\n/);
-
     const characters = {};
-    let depth = 0, id = 0, start = 0;
+    let id = 0;
+    let namespaceName = '';
+    let block = [];
 
-    for (let i = 0; i < lines.length; i++) {
-        const line = lines[i].replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, '""');
-        const namespace = /^namespace AIScript\.Character\._(\d{3})01/.exec(line);
-        if (namespace) id = +namespace[1];
-        if (depth === 1 && /^\s*(?:public|internal)\s+(?:sealed |abstract |partial )*class (?:Action|ActionScript)\b/.test(line)) start = i;
-        if (!line.includes('{') && !line.includes('}')) continue;
+    const flush = () => {
+        if (!id) return;
+        const character = parse(block.join('\n'));
+        if (character.element) characters[id] = character;
+        id = 0;
+        block = [];
+    };
 
-        for (const char of line) {
-            if (char === '{') depth++;
-            else if (char === '}' && --depth < 1 && start) {
-                if (id) {
-                    const character = parse(lines.slice(start, i + 1).join('\n'));
-                    if (character.element || character.class) characters[id] = character;
-                }
-                start = 0;
+    for (const line of getSource().split(/\r?\n/)) {
+        const stripped = line.replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, '""');
+        const namespace = NAMESPACE.exec(stripped);
+
+        if (namespace) {
+            if (id && (namespace[1] === namespaceName || namespace[1].startsWith(`${namespaceName}.`))) continue;
+            flush();
+            const character = CHARACTER_NAMESPACE_EXACT.exec(namespace[1]);
+            if (character) {
+                id = +character[1];
+                namespaceName = namespace[1];
             }
+            continue;
         }
+
+        if (id) block.push(stripped);
     }
+
+    flush();
 
     return characters;
 }
