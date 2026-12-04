@@ -87,10 +87,6 @@
     "active": true,
     "text": "While Aqua Aide (Support Skill) is active, Shimiao follows the Main Trekker and launches attacks, increasing the next water blade's &Param1& by <color=#0abec5>&Param2&</color> every 1.5s."
   },
-  "Shimiao > Full Preparation": {
-    "active": true,
-    "text": "Aqua Aide (Support Skill) can slow targets. When there are 2 or more slowed targets around Shimiao, increases her &Param4& by <color=#ec6d21>&Param5&</color> for &Param6&s.\u000bParam1: &Param1& (EffectValue,EffectTypeFirstSubtype) \u000bParam2: &Param2& (EffectValue,EffectTypeParam1) \u000bParam3: &Param3& (BuffValue,Time)"
-  },
   "Shimiao > Wave Rider": {
     "active": true,
     "text": "When casting Flood Mantra (Ultimate), increases the &Param10& dealt to targets inflicted with ##Chill#1027#/##Frozen#1002# by <color=#ec6d21>&Param1&</color>. The lower the target's HP, the higher the DMG, up to a <color=#ec6d21>&Param9&</color>.\u000bParam2: &Param2& (OnceAdditionalAttribute,Value1) \u000bParam3: &Param3& (OnceAdditionalAttribute,Value1) \u000bParam4: &Param4& (OnceAdditionalAttribute,Value1) \u000bParam5: &Param5& (OnceAdditionalAttribute,Value1) \u000bParam6: &Param6& (OnceAdditionalAttribute,Value1) \u000bParam7: &Param7& (OnceAdditionalAttribute,Value1) \u000bParam8: &Param8& (OnceAdditionalAttribute,Value1)"
@@ -199,10 +195,6 @@
     "active": true,
     "text": "Casting &Param10& (Main Skill) increases the DMG of the next Ultimate's Ultimate DMG by <color=#ec6d21>&Param1&</color>. While Freesia is in ##Berserk#2014#, increases her Auto Attack DMG by <color=#ec6d21>&Param2&</color>, up to &Param3& stacks.\u000bParam9: &Param9& (Skill,Title)"
   },
-  "Freesia > Frost Gift": {
-    "active": true,
-    "text": "When &Param10& (Main Skill) deals DMG to a normal target with ##Frozen#1002#, there is a &Param1& chance to trigger ##Shattered Ice#2007#.\u000bWhen &Param10& (Main Skill) deals DMG to an elite or boss target with ##Chill#1027#/##Frozen#1002#, there is a &Param1& chance to increase the DMG dealt by <color=#ec6d21>&Param2&</color>."
-  },
   "Freesia > Desperate Counterattack": {
     "active": true,
     "text": "Freesia can dodge one more time.\u000bWhen Freesia triggers ##Aqua Mark: Torrent#1018#, she gains <color=#ec6d21>&Param1&</color> Energy. This effect can only be triggered once every &Param2&s.\u000bParam10: &Param10& (Skill,Title)"
@@ -267,10 +259,6 @@
     "active": true,
     "text": "The Flower Petal has a 15% chance to kill a normal target immediately, and its &Param1& is increased by <color=#ec6d21>&Param2&</color>."
   },
-  "Nazuka > Flower Formation: Convergence": {
-    "active": true,
-    "text": "Increases Flower Formation's &Param1& by <color=#ec6d21>&Param2&</color>. When there are 2 or more targets caught in Flower Formation, additionally increases its DMG by <color=#ec6d21>&Param4&</color>.\u000bParam3: &Param3& (OnceAdditionalAttribute,AttributeType1)"
-  },
   "Mistique > Abominable Fester": {
     "active": true,
     "text": "When a ##Pumpka Phantom#4007# deals DMG, there is a &Param1&% chance to increase its DMG by <color=#ec6d21>&Param2&</color> and stun the target for 1s.\u000bParam3: &Param3& (OnceAdditionalAttribute,AttributeType1)"
@@ -278,10 +266,6 @@
   "Eleanor > Flicker Sequence": {
     "active": true,
     "text": "Decreases Dodge cooldown by 25%. Increases Eleanor's &Param1& by <color=#ec6d21>&Param2&</color>."
-  },
-  "Eleanor > Chain Detonation": {
-    "active": false,
-    "text": "Increases the &Param1& of jump slam explosions from Armed Assault (Support Skill) by <color=#0abec5>&Param2&</color>. Each jump slam triggers 1 more explosion than the last. Resets when the Support Skill ends."
   },
   "Eleanor > Precision Calibration": {
     "active": true,
@@ -355,10 +339,6 @@
     "active": true,
     "text": "When &Param1& (Main Skill) triggers a ##Lux Mark: Radiance#2016#, summons Chain Lightning to attack up to 4 nearby targets, dealing <color=#ec6d21>&Param2& of ATK</color> as Lux Skill DMG. This effect can only be triggered 3 times per second."
   },
-  "Laru > Radiant Ascent": {
-    "active": false,
-    "text": "Thunder Domain can knock targets into the air. Also increases its Skill DMG to targets lost control by <color=#ec6d21>&Param2&</color>.\u000bParam1: &Param1& (Skill,Title)"
-  },
   "Laru > Lancefall: Electro Bind": {
     "active": true,
     "text": "When &Param1& hits an elite or higher-tier target, increases the Ultimate DMG dealt by the Ultimate by <color=#ec6d21>&Param2&</color>. Also grants Laru &Param3& Energy.\u000bParam4: &Param4& (ScriptParameterValue,CommonData)"
@@ -387,10 +367,6 @@
     "active": true,
     "text": "Firing a total of <color=#0abec5>&Param1&</color> Glows grants Radiance Flurry (Special Main Skill): swings the longsword to unleash a massive blade light that deals <color=#0abec5>&Param2& x6</color> of Max HP as Lux Skill DMG and can trigger ##Lux Mark#1015#.\u000bLongsword sprint attacks during Auto Attacks now fire <color=#0abec5>3</color> Glows, each dealing <color=#0abec5>&Param3&</color> of Max HP as Lux Skill DMG."
   },
-  "Steam Syndrome > Aromatic Steam": {
-    "active": false,
-    "text": "Increases the Skill DMG of Aqua Trekkers in the squad by <color=#ec6d21>{1}</color>.\u000bWhen any Aqua Trekker deals Skill DMG, if the Main Trekker's HP is above {2}, increases the DMG of this hit by <color=#ec6d21>{3}</color>."
-  },
   "Soaring Blue > Horn of Departure": {
     "active": true,
     "text": "If a target is inflicted with Bright Tide, each stack increases the Skill DMG dealt by Aqua Trekkers to the target by <color=#ec6d21>{1}</color>."
@@ -407,14 +383,6 @@
     "active": true,
     "text": "Increases the Auto Attack DMG and Skill DMG of Aqua Trekkers in the squad by <color=#ec6d21>{1}</color>.\u000bFor every {2} targets killed, increases this effect by an additional {3}, stacking up to {4} times."
   },
-  "Meowing Cat God > Cat God's Penalty": {
-    "active": false,
-    "text": "If the main Trekker is inflicted with Blazing Armor, increases Ignis squadmates' Ultimate DMG to elite or higher-tier targets by <color=#ec6d21>{1}</color>."
-  },
-  "Summer Afternoon Rain > Dancing Waters": {
-    "active": false,
-    "text": "When any Aqua Trekker deals Skill DMG, if the main Aqua Trekker has a shield, increases the DMG of this hit by <color=#ec6d21>{1}</color>.\u000bIncreases the main Aqua Trekker's Aqua DMG dealt to elite or higher-tier targets by <color=#ec6d21>{2}</color>."
-  },
   "Colors Pierce the Grey > Street Spirit": {
     "active": true,
     "text": "Increases Terra Trekkers' Terra DMG dealt to targets with Terra VUL by <color=#ec6d21>{1}</color>.\u000bReduces the DMG taken by the main Terra Trekker by {2}."
@@ -423,33 +391,13 @@
     "active": true,
     "text": "After the main Aqua Trekker deals DMG {1} times in total, increases Aqua squadmates' ATK by <color=#ec6d21>{2}</color> for {3}s. This effect can only be triggered once every {4}s."
   },
-  "Sword Against Stream > Water Mirror": {
-    "active": false,
-    "text": "Increases Aqua Trekkers' Skill DMG dealt to elite or higher-tier targets by <color=#ec6d21>{1}</color>."
-  },
   "Daylight Garden > Swaying Petals": {
     "active": true,
     "text": "After the main Ventus Trekker deals DMG to the same target {1} times, increases the Ventus DMG the target takes by <color=#ec6d21>{2}</color> for {3}s. This effect can only be triggered once every {4}s for the same target."
   },
-  "The Clash of Blade and Axe > Surging Slash": {
-    "active": false,
-    "text": "If the Main Trekker has Bless, increases all friendly units' Aqua DMG to elite or higher-tier targets by <color=#ec6d21>{1}</color>."
-  },
   "Dream Factory of ☆Truth > Dream Factory of ☆Truth": {
     "active": true,
     "text": "Increases the squad's Umbra DMG by <color=#ec6d21>{1}</color>.\u000bWhen any Umbra Trekker deal non-Auto Attack DMG to a target, there is a {2} chance to inflict Corrosion: increases Umbra DMG taken by {3} for {4}s.\u000bReduces the DMG taken by the main Umbra Trekker from targets inflicted with Corrosion by {5}."
-  },
-  "Dancing with the Bones > Buried Past": {
-    "active": false,
-    "text": "When the target is eliminated, if the Main Trekker is inflicted with Boulder, increases Terra squadmates' Skill DMG by <color=#ec6d21>{1}</color> for {2}s, stacking up to {3} times."
-  },
-  "Veiled Dawn of Spring > Blossom's Requiring": {
-    "active": false,
-    "text": "After the Main Terra Trekker deals Skill DMG to targets inflicted with Spring Blossom {1} times, increases Terra squadmates' Skill DMG by <color=#ec6d21>{2}</color> for {3}s."
-  },
-  "Petals of Blooming Mirage > Lunar Mirage": {
-    "active": false,
-    "text": "When an Umbra Versatile Trekker deals Ultimate DMG to a target with max stacks of Dark Sakura, the Main Umbra Trekker gains Flower Feast for {1}s.\u000bWhen the Main Umbra Trekker with Flower Feast triggers a mark that inflicts ##Dark Burn#2028#, increases own Skill Crit Rate by <color=#ec6d21>{2}</color> for {3}s.\u000bWhen the Main Umbra Trekker with Flower Feast triggers a mark that inflicts ##Dark Shackles#2020#, increases own Skill Crit DMG by <color=#ec6d21>{4}</color> for {5}s."
   },
   "Phantom of the Banquet > Umbral Harmony": {
     "active": true,

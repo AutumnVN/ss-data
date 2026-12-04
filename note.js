@@ -600,23 +600,6 @@ const checks = [
         },
     },
     {
-        heading: 'Shimiao > Full Preparation',
-        check() {
-            const potential = findPotential('113', 511326);
-            const namespace = extractMethod(getHotfix(), 'namespace AIScript.Character._11301');
-            const parallel = extractMethod(namespace, 'public class ParallelScript_Support : ParallelScript');
-            const required = +parallel.match(/count_26 = (\d+)/)[1];
-            const textTargets = +potential.desc.match(/(\d+) or more/)[1];
-            const active = required !== textTargets;
-
-            return {
-                active,
-                text: potential.desc,
-                detail: `the slowed-target check needs ${required} slowed targets, the text says ${textTargets} or more`,
-            };
-        },
-    },
-    {
         heading: 'Shimiao > Wave Rider',
         check() {
             const potential = findPotential('113', 511342);
@@ -1172,28 +1155,6 @@ const checks = [
         },
     },
     {
-        heading: 'Freesia > Frost Gift',
-        check() {
-            const potential = findPotential('125', 512508);
-            const source = getHotfix();
-            const namespaceStart = source.indexOf('namespace AIScript.Character._12501');
-            const tag = source.slice(namespaceStart, namespaceStart + 200000)
-                .match(/damageTag_Trigger_P8 = CommonHelper\.StringToHash\("([^"]+)"\)/)[1];
-            const autoHits = CHARACTER['125'].normalAtk.paramsTooltips
-                .filter(hit => (hit.damageTag || []).includes(tag));
-            const ultraHits = CHARACTER['125'].ultimate.paramsTooltips
-                .filter(hit => (hit.damageTag || []).includes(tag));
-            const active = tag === '125_Main_Skill_Damage'
-                && autoHits.length === 0 && ultraHits.length === 0;
-
-            return {
-                active,
-                text: potential.desc,
-                detail: `elite bonus needs hits tagged ${tag}; auto attack hits with it = ${autoHits.length}, ultimate hits with it = ${ultraHits.length}`,
-            };
-        },
-    },
-    {
         heading: 'Freesia > Desperate Counterattack',
         check() {
             const potential = findPotential('125', 512513);
@@ -1490,22 +1451,6 @@ const checks = [
         },
     },
     {
-        heading: 'Nazuka > Flower Formation: Convergence',
-        check() {
-            const potential = findPotential('133', 513328);
-            const source = getHotfix();
-            const required = Number(source.match(/num_28 = (\d+)/)[1]);
-            const textTargets = Number(potential.desc.match(/(\d+) or more targets/)[1]);
-            const active = required !== textTargets;
-
-            return {
-                active,
-                text: potential.desc,
-                detail: `extra DMG needs list_p24.Count >= ${required}, text says ${textTargets} or more targets`,
-            };
-        },
-    },
-    {
         heading: 'Mistique > Abominable Fester',
         check() {
             const potential = findPotential('135', 513508);
@@ -1535,24 +1480,6 @@ const checks = [
                 active,
                 text: potential.desc,
                 detail: `13712011 = ${percent}, so ActionKey.A resume time is set to ${100 - percent}% (${percent}% less cooldown), text says 25%`,
-            };
-        },
-    },
-    {
-        heading: 'Eleanor > Chain Detonation',
-        check() {
-            const potential = findPotential('137', 513721);
-            const source = getHotfix();
-            const usesJumpIndex = source.includes('int loops = (int)(long)logicTagValue2;')
-                && source.includes('logicTagValue2 >= FP.op_Implicit(1)')
-                && source.includes('_actor.logicVariable.SetLogicTagValue("JumpAtkJumpIndex", FP.op_Implicit(_loopTimes));');
-            const saysOneEach = potential.desc.includes('explosions of each jump slam by 1');
-            const active = usesJumpIndex && saysOneEach;
-
-            return {
-                active,
-                text: potential.desc,
-                detail: `extra explodes loop JumpAtkJumpIndex times, so slam 1 gets 0 and each later slam 1 more than the previous = ${usesJumpIndex}, which is better than the text overall (36 extras instead of 9); en text says +1 for each = ${saysOneEach}`,
             };
         },
     },
@@ -1939,23 +1866,6 @@ const checks = [
         },
     },
     {
-        heading: 'Laru > Radiant Ascent',
-        check() {
-            const potential = findPotential('150', 515027);
-            const namespace = extractMethod(getHotfix(), 'namespace AIScript.Character._15001');
-            const support = extractMethod(namespace, 'public class ParallelScript_Support : ParallelScript');
-            const onBeforeSelfHit = extractMethod(support, 'protected override void OnBeforeSelfHit');
-            const usesLostControl = onBeforeSelfHit.includes('monsterAdventureActor.isLostControl');
-            const active = usesLostControl && potential.desc.includes('airborne');
-
-            return {
-                active,
-                text: potential.desc,
-                detail: `the bonus is gated on isLostControl (${usesLostControl}), so stunned and frozen targets count too, not only airborne ones`,
-            };
-        },
-    },
-    {
         heading: 'Laru > Lancefall: Electro Bind',
         check() {
             const potential = findPotential('150', 515042);
@@ -2117,26 +2027,6 @@ const checks = [
         },
     },
     {
-        heading: 'Steam Syndrome > Aromatic Steam',
-        check() {
-            const skill = DISC['213010'].mainSkill;
-            const effect = EFFECT['3010021'];
-            const aquaOnly = effect.TriggerCondition1 === 10
-                && effect.TriggerParam1 === '1'
-                && effect.TargetCondition1 === 10
-                && effect.TargetParam1 === '1';
-            const missingCondition = skill.desc.includes('If the main Trekker')
-                && !skill.desc.includes('when any Aqua Trekker deals Skill DMG');
-            const active = aquaOnly && missingCondition;
-
-            return {
-                active,
-                text: skill.desc,
-                detail: `effect 3010021 only boosts aqua trekkers' skill hits (trigger ${effect.TriggerCondition1}/${effect.TriggerParam1}, target ${effect.TargetCondition1}/${effect.TargetParam1}), but the english text only says "this hit"`,
-            };
-        },
-    },
-    {
         heading: 'Soaring Blue > Horn of Departure',
         check() {
             const skill = DISC['214008'].secondarySkill2;
@@ -2208,38 +2098,6 @@ const checks = [
         },
     },
     {
-        heading: 'Meowing Cat God > Cat God\'s Penalty',
-        check() {
-            const skill = DISC['214001'].secondarySkill1;
-            const effect = EFFECT['4001106'];
-            const active = skill.desc.includes('elite or higher-tier')
-                && effect.TakeEffectCondition1 === 28
-                && effect.TakeEffectParam1 === '2,3,4';
-
-            return {
-                active,
-                text: skill.desc,
-                detail: `TakeEffectCondition1=${effect.TakeEffectCondition1}, param="${effect.TakeEffectParam1}" = LORD(2)/LEADER(3)/ELITE(4); BOSSRUSH(7) and JOINTDRILLBOSS(8) excluded`,
-            };
-        },
-    },
-    {
-        heading: 'Summer Afternoon Rain > Dancing Waters',
-        check() {
-            const skill = DISC['214011'].secondarySkill2;
-            const effect = EFFECT['4011221'];
-            const active = skill.desc.includes('elite or higher-tier')
-                && effect.TakeEffectCondition1 === 28
-                && effect.TakeEffectParam1 === '2,3,4';
-
-            return {
-                active,
-                text: skill.desc,
-                detail: `TakeEffectCondition1=${effect.TakeEffectCondition1}, param="${effect.TakeEffectParam1}" = LORD(2)/LEADER(3)/ELITE(4); BOSSRUSH(7) and JOINTDRILLBOSS(8) excluded`,
-            };
-        },
-    },
-    {
         heading: 'Colors Pierce the Grey > Street Spirit',
         check() {
             const skill = DISC['214023'].secondarySkill1;
@@ -2275,22 +2133,6 @@ const checks = [
         },
     },
     {
-        heading: 'Sword Against Stream > Water Mirror',
-        check() {
-            const skill = DISC['214026'].secondarySkill2;
-            const effect = EFFECT['4026201'];
-            const active = skill.desc.includes('elite or higher-tier')
-                && effect.TriggerCondition1 === 28
-                && effect.TriggerParam1 === '2,3,4';
-
-            return {
-                active,
-                text: skill.desc,
-                detail: `TriggerCondition1=${effect.TriggerCondition1}, param="${effect.TriggerParam1}" = LORD(2)/LEADER(3)/ELITE(4); BOSSRUSH(7) and JOINTDRILLBOSS(8) excluded`,
-            };
-        },
-    },
-    {
         heading: 'Daylight Garden > Swaying Petals',
         check() {
             const skill = DISC['214028'].secondarySkill2;
@@ -2311,22 +2153,6 @@ const checks = [
         },
     },
     {
-        heading: 'The Clash of Blade and Axe > Surging Slash',
-        check() {
-            const skill = DISC['214031'].secondarySkill1;
-            const effect = EFFECT['4031106'];
-            const active = skill.desc.includes('elite or higher-tier')
-                && effect.TriggerCondition1 === 28
-                && effect.TriggerParam1 === '2,3,4';
-
-            return {
-                active,
-                text: skill.desc,
-                detail: `TriggerCondition1=${effect.TriggerCondition1}, param="${effect.TriggerParam1}" = LORD(2)/LEADER(3)/ELITE(4); BOSSRUSH(7) and JOINTDRILLBOSS(8) excluded`,
-            };
-        },
-    },
-    {
         heading: 'Dream Factory of ☆Truth > Dream Factory of ☆Truth',
         check() {
             const skill = DISC['214032'].mainSkill;
@@ -2340,51 +2166,6 @@ const checks = [
                 active,
                 text: skill.desc,
                 detail: `effect 4032021 Trigger = ${effect.Trigger}; Target1 = ${effect.Target1}`,
-            };
-        },
-    },
-    {
-        heading: 'Dancing with the Bones > Buried Past',
-        check() {
-            const skill = DISC['214033'].secondarySkill2;
-            const active = skill.desc.includes('ATK')
-                && skill.effectType.includes('Skill DMG (base)');
-
-            return {
-                active,
-                text: skill.desc,
-                detail: `text says ATK; effectType = ${skill.effectType.join(', ')}`,
-            };
-        },
-    },
-    {
-        heading: "Veiled Dawn of Spring > Blossom's Requiring",
-        check() {
-            const skill = DISC['214044'].secondarySkill2;
-            const classSource = extractMethod(getHotfix(), 'public class Disc_214044 : DiscScriptBase');
-            const damaged = extractMethod(classSource, 'protected override void OnPlayerActorDamaged(PlayerAdventureActor actor, MonsterAdventureActor target, AdventureActorReceiveDamageEvent damageEvent)');
-            const skillOnly = damaged.includes('damageType != HotfixEnum.damageType.SKILL');
-            const active = skillOnly && skill.desc.includes('deals DMG');
-
-            return {
-                active,
-                text: skill.desc,
-                detail: `hit counter requires damageType.SKILL = ${skillOnly}; en text says DMG, jp/kr/tw/cn text all say skill damage`,
-            };
-        },
-    },
-    {
-        heading: 'Petals of Blooming Mirage > Lunar Mirage',
-        check() {
-            const skill = DISC['214045'].secondarySkill2;
-            const effect = EFFECTVALUE['4045221'];
-            const active = effect.EffectTypeFirstSubtype === 78
-                && skill.desc.includes('Auto Attack Crit DMG');
-
-            return {
-                active,
-                text: skill.desc,
-                detail: `Dark Shackles buff 4045221 subtype = ${effect.EffectTypeFirstSubtype} (78 = Skill Crit DMG); en text says Auto Attack Crit DMG, jp/kr/tw/cn text all say Skill Crit DMG`,
             };
         },
     },
