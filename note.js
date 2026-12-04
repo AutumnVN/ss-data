@@ -1957,6 +1957,25 @@ const checks = [
         },
     },
     {
+        heading: 'Kaede > Sisterly Composure',
+        check() {
+            const potential = findPotential('121', 512112);
+            const namespace = extractMethod(getHotfix(), 'namespace AIScript.Character._12101');
+            const main = extractMethod(namespace, 'public class ParallelScript_MainControl : ParallelScript');
+            const onEnable = extractMethod(main, 'public override void OnEnable()');
+            const extraCharge = /HavePersonalPerk\(_actor\.dataID, 512112, out var perkLevel\)[\s\S]*?SetSkillTotalSection\(ActionKey\.A, skillCD\.originalTotalSectionAmount \+ 1, forceMaxSection: true\)/.test(onEnable);
+            const onDodge = extractMethod(main, 'private void OnCastSkillEnd_P12(IEvent evt)');
+            const buffOnly = onDodge.includes('AddBuff(12112001');
+            const active = extraCharge && buffOnly && !/dodge one more time/i.test(potential.desc);
+
+            return {
+                active,
+                text: potential.desc,
+                detail: `perk 512112 raises the dodge section total by 1 in ParallelScript_MainControl.OnEnable, so kaede has 2 dodge charges and the text has no extra dodge line`,
+            };
+        },
+    },
+    {
         heading: 'Suntide Willow > Skill: Luminous Leaper',
         check() {
             const namespace = extractMethod(getHotfix(), 'namespace AIScript.Character._16001');
