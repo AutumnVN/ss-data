@@ -35935,7 +35935,7 @@
                             "hitDamageId": "115322602",
                             "hitDamageNote": "Conditional hit damage: only when Stellar Crash (511526) and Radiance Blade: Firefly (511522) are active; only on Lux Skill hits",
                             "hitSources": [
-                                "AdventureBomb(Snapshot): Circle (radius 1)"
+                                "AdventureBomb(Snapshot): Circle (radius 2)"
                             ],
                             "damageTag": [
                                 "115_FlyBlade",
@@ -43713,8 +43713,6 @@
                             "hitDamageId": "117502003",
                             "hitSources": [
                                 "AdventureBomb(Snapshot): Circle (radius 2)",
-                                "AdventureBomb(Snapshot): Circle (radius 2)",
-                                "AdventureBomb(Snapshot): Circle (radius 2)",
                                 "AdventureBomb(Snapshot): Circle (radius 2)"
                             ],
                             "damageTag": [
@@ -43726,8 +43724,6 @@
                             "damageType": "Skill (11.05e, from Skill, scale with Skill)",
                             "hitDamageId": "117502004",
                             "hitSources": [
-                                "AdventureBomb(Snapshot): Circle (radius 2.5)",
-                                "AdventureBomb(Snapshot): Circle (radius 2.5)",
                                 "AdventureBomb(Snapshot): Circle (radius 2.5)",
                                 "AdventureBomb(Snapshot): Circle (radius 2.5)"
                             ],
@@ -43847,7 +43843,6 @@
                             "hitDamageId": "117505001",
                             "hitDamageNote": "Requires Neutral Left, Live Right, Ground Below (511712)",
                             "hitSources": [
-                                "AdventureBomb(Snapshot): Circle (radius 1)",
                                 "AdventureBomb(Snapshot): Circle (radius 1)"
                             ]
                         }
@@ -44674,7 +44669,7 @@
                             "hitDamageId": "117524001",
                             "hitDamageNote": "Duration extended by 2s at runtime when Thunderbolt: Circle (511724) and Self-drawn Concealed Hand (511726) are active",
                             "hitSources": [
-                                "AreaEffectEntity(Snapshot): duration 8.3s (8.3333s), hit delay 0.1s (0.1333s), hit interval 3s (3.0333s), 3 hits, Circle (radius 7.5)"
+                                "AreaEffectEntity(Snapshot): duration 8.3s (8.3333s), hit delay 0.1s (0.1333s), hit interval 3s (3.0333s), 3 hits, Circle (radius 5)"
                             ],
                             "areaEffectVariants": [
                                 {
@@ -44685,8 +44680,8 @@
                                     "hitInterval": 3,
                                     "hits": 3,
                                     "shape": "circle",
-                                    "radius": 5,
-                                    "size": "radius 5",
+                                    "radius": 7.5,
+                                    "size": "radius 7.5",
                                     "requirement": "when Thunderbolt: Circle (511724) is active"
                                 }
                             ],
@@ -60277,6 +60272,9 @@
                 {
                     "damageType": "Mark (scale with Upgrade)",
                     "hitDamageId": "121000001",
+                    "hitSources": [
+                        "AreaEffectEntity(Snapshot): duration 2s (2.0333s), hit delay 0s, hit interval 2s (2.0333s), 1 hits, Circle (radius 2)"
+                    ],
                     "damageTag": [
                         "-1750536126"
                     ]
@@ -60352,6 +60350,9 @@
                 {
                     "damageType": "Skill (from Skill, scale with Skill)",
                     "hitDamageId": "121320001",
+                    "hitSources": [
+                        "AdventureBullet(Snapshot): 20 speed, 1s lifetime, Circle (radius 0.4)"
+                    ],
                     "damageTag": [
                         "Skill",
                         "121_Flower_Damage"
@@ -60388,6 +60389,9 @@
                 {
                     "damageType": "Ultimate (from Ultimate, scale with Ultimate)",
                     "hitDamageId": "121400001",
+                    "hitSources": [
+                        "AdventureBullet(Snapshot): 15 speed, 8s lifetime, pierce, Circle (radius 4)"
+                    ],
                     "damageTag": [
                         "Ultra",
                         "121_P42_Debuff_Trigger"
@@ -60396,6 +60400,9 @@
                 {
                     "damageType": "Ultimate (from Ultimate, scale with Ultimate)",
                     "hitDamageId": "121400002",
+                    "hitSources": [
+                        "AdventureBullet(Snapshot): 0.6 speed, 8s lifetime, pierce, splits into 4, Circle (radius 6)"
+                    ],
                     "damageTag": [
                         "Ultra",
                         "121_P42_Debuff_Trigger"
@@ -60404,6 +60411,9 @@
                 {
                     "damageType": "Ultimate (from Ultimate, scale with Ultimate)",
                     "hitDamageId": "121400004",
+                    "hitSources": [
+                        "AreaEffectEntity(Snapshot): duration 1s (1.0333s), hit delay 0s, hit interval 0s, 1 hits, Circle (radius 7)"
+                    ],
                     "damageTag": [
                         "Ultra",
                         "121_P42_Debuff_Trigger"
@@ -60446,6 +60456,9 @@
                         {
                             "damageType": "Skill (from Skill, scale with Skill)",
                             "hitDamageId": "121310101",
+                            "hitSources": [
+                                "AdventureBullet(Snapshot): 35 speed, 0.25s lifetime, -100 acceleration, pierce, splits into 2, Circle (radius 1)"
+                            ],
                             "damageTag": [
                                 "Skill",
                                 "121_Flower_Damage"
@@ -60454,6 +60467,9 @@
                         {
                             "damageType": "Skill (from Skill, scale with Skill)",
                             "hitDamageId": "121310102",
+                            "hitSources": [
+                                "AdventureBullet(Snapshot): 35 speed, 0.25s lifetime, -100 acceleration, pierce, splits into 2, Circle (radius 1)"
+                            ],
                             "damageTag": [
                                 "Skill",
                                 "121_Flower_Damage",
@@ -60830,6 +60846,9 @@
                         {
                             "damageType": "Mark (scale with Upgrade)",
                             "hitDamageId": "121000001",
+                            "hitSources": [
+                                "AreaEffectEntity(Snapshot): duration 2s (2.0333s), hit delay 0s, hit interval 2s (2.0333s), 1 hits, Circle (radius 2)"
+                            ],
                             "damageTag": [
                                 "-1750536126"
                             ]
@@ -61309,6 +61328,10 @@
                         {
                             "damageType": "Skill (from Skill, scale with Skill)",
                             "hitDamageId": "121320101",
+                            "hitSources": [
+                                "AreaEffectEntity(Snapshot): duration 0.1s (0.1333s), hit delay 0s, hit interval 0s, 1 hits, Circle (radius 0.1)",
+                                "AdventureBullet(Snapshot): 20 speed, 1s lifetime, Circle (radius 0.4)"
+                            ],
                             "damageTag": [
                                 "Skill",
                                 "121_Flower_Damage"
