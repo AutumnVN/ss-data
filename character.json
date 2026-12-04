@@ -60555,6 +60555,7 @@
                         {
                             "damageType": "Auto Attack (5.184e, from Skill, scale with Skill)",
                             "hitDamageId": "121310301",
+                            "hitDamageNote": "Conditional hit damage: only when Crimson Flurry (512103) is active",
                             "damageTag": [
                                 "121NrmAtk",
                                 "121_Sword_Damage"
@@ -60667,7 +60668,7 @@
                         {
                             "damageType": "Skill (from Skill)",
                             "hitDamageId": "121310501",
-                            "hitDamageNote": "Requires Hexblade Tempering (512105)",
+                            "hitDamageNote": "Requires Hexblade Tempering (512105); Conditional hit damage: only when Hexblade Tempering (512105) is active",
                             "damageTag": [
                                 "Skill",
                                 "121_Flower_Damage"
@@ -60767,7 +60768,7 @@
                         {
                             "damageType": "Skill (from Skill)",
                             "hitDamageId": "121310701",
-                            "hitDamageNote": "Requires Emberheat Pursuit (512107)",
+                            "hitDamageNote": "Requires Emberheat Pursuit (512107); Conditional hit damage: only when Emberheat Pursuit (512107) is active",
                             "damageTag": [
                                 "Skill",
                                 "121_Flower_Damage",
@@ -61294,6 +61295,13 @@
                     "effectType": [],
                     "addAttrType": [],
                     "buffIcon": [],
+                    "buffs": [
+                        {
+                            "id": 12121001,
+                            "duration": 8,
+                            "stacks": 6
+                        }
+                    ],
                     "params": [
                         "105%/121%/137%/184%/199%/214%/243%/256%/268%/295%/316%/335%/353%"
                     ],
@@ -61328,6 +61336,12 @@
                     "effectType": [],
                     "addAttrType": [],
                     "buffIcon": [],
+                    "buffs": [
+                        {
+                            "id": 12122001,
+                            "duration": 6.5
+                        }
+                    ],
                     "params": [
                         "162%/187%/211%/284%/307%/330%/375%/395%/414%/455%/487%/516%/546%"
                     ],
@@ -61485,6 +61499,10 @@
                         "Icon_CommonBuff_FireDefenseDown"
                     ],
                     "buffs": [
+                        {
+                            "id": 12121101,
+                            "duration": 12
+                        },
                         {
                             "id": 12121002
                         },
@@ -61738,14 +61756,14 @@
                     ],
                     "buffs": [
                         {
-                            "id": 12128001,
-                            "duration": 15
-                        },
-                        {
                             "id": 12128101,
                             "icon": "Icon_CommonBuff_FireDefenseDown",
                             "duration": 4,
                             "stacks": 4
+                        },
+                        {
+                            "id": 12128001,
+                            "duration": 15
                         }
                     ],
                     "params": [
@@ -61897,15 +61915,15 @@
                     ],
                     "buffs": [
                         {
-                            "id": 12130001,
-                            "duration": 8,
-                            "stacks": 4
-                        },
-                        {
                             "id": 12130101,
                             "icon": "Icon_CommonBuff_FireDefenseDown",
                             "duration": 2,
                             "stacks": 12
+                        },
+                        {
+                            "id": 12130001,
+                            "duration": 8,
+                            "stacks": 4
                         }
                     ],
                     "params": [
