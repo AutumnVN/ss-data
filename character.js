@@ -498,6 +498,7 @@ function getPotentials(charId) {
             buffs: getPotentialBuffDetails(id),
             params: getPotentialParams(id),
             paramsTooltips: getPotentialParamsTooltips(id),
+            energyLimit: getPotentialEnergyLimit(id, charId),
             hiddenParams: getPotentialHiddenParams(id),
             hiddenParamsTooltips: getPotentialHiddenParamsTooltips(id),
             icon: (ITEM[id].Icon || ITEM[id].Icon2).split('/').pop(),
@@ -521,6 +522,7 @@ function getPotentials(charId) {
             buffs: getPotentialBuffDetails(id),
             params: getPotentialParams(id),
             paramsTooltips: getPotentialParamsTooltips(id),
+            energyLimit: getPotentialEnergyLimit(id, charId),
             hiddenParams: getPotentialHiddenParams(id),
             hiddenParamsTooltips: getPotentialHiddenParamsTooltips(id),
             icon: (ITEM[id].Icon || ITEM[id].Icon2).split('/').pop(),
@@ -545,6 +547,7 @@ function getPotentials(charId) {
             buffs: getPotentialBuffDetails(id),
             params: getPotentialParams(id),
             paramsTooltips: getPotentialParamsTooltips(id),
+            energyLimit: getPotentialEnergyLimit(id, charId),
             hiddenParams: getPotentialHiddenParams(id),
             hiddenParamsTooltips: getPotentialHiddenParamsTooltips(id),
             icon: (ITEM[id].Icon || ITEM[id].Icon2).split('/').pop(),
@@ -569,6 +572,7 @@ function getPotentials(charId) {
             buffs: getPotentialBuffDetails(id),
             params: getPotentialParams(id),
             paramsTooltips: getPotentialParamsTooltips(id),
+            energyLimit: getPotentialEnergyLimit(id, charId),
             hiddenParams: getPotentialHiddenParams(id),
             hiddenParamsTooltips: getPotentialHiddenParamsTooltips(id),
             icon: (ITEM[id].Icon || ITEM[id].Icon2).split('/').pop(),
@@ -592,6 +596,7 @@ function getPotentials(charId) {
             buffs: getPotentialBuffDetails(id),
             params: getPotentialParams(id),
             paramsTooltips: getPotentialParamsTooltips(id),
+            energyLimit: getPotentialEnergyLimit(id, charId),
             hiddenParams: getPotentialHiddenParams(id),
             hiddenParamsTooltips: getPotentialHiddenParamsTooltips(id),
             icon: (ITEM[id].Icon || ITEM[id].Icon2).split('/').pop(),
@@ -610,6 +615,28 @@ function getPotentialParams(potId) {
 function getPotentialParamsTooltips(potId) {
     const params = collectParamsFrom(POTENTIAL[potId]);
     return resolveParamsTooltips(params);
+}
+
+function getPotentialEnergyLimit(potId, charId) {
+    const primarySkillIds = [
+        CHARACTER[charId].NormalAtkId,
+        CHARACTER[charId].SkillId,
+        CHARACTER[charId].AssistSkillId,
+        CHARACTER[charId].UltimateId,
+    ];
+
+    const skillIds = collectParamsFrom(POTENTIAL[potId])
+        .filter(param => param && param.startsWith('HitDamage'))
+        .map(param => HITDAMAGE[param.split(',')[2]]?.SkillId)
+        .filter(skillId => skillId
+            && Math.floor(skillId / 100000) === +charId
+            && !primarySkillIds.includes(skillId));
+
+    const limits = [...new Set(skillIds)]
+        .map(skillId => SKILL[skillId].GetEnergyLimit / 10000)
+        .filter(limit => !!limit);
+
+    return limits.length ? limits.join(' / ') : undefined;
 }
 
 function getPotentialHiddenParams(potId) {

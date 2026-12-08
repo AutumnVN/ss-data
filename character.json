@@ -8938,6 +8938,7 @@
                             ]
                         }
                     ],
+                    "energyLimit": "9.33",
                     "hiddenParams": [],
                     "hiddenParamsTooltips": [],
                     "icon": "10801_Potential_01",
@@ -8992,6 +8993,7 @@
                             "buffDuration": 10
                         }
                     ],
+                    "energyLimit": "9.33",
                     "hiddenParams": [],
                     "hiddenParamsTooltips": [],
                     "icon": "10801_Potential_02",
@@ -82547,6 +82549,7 @@
                         {},
                         {}
                     ],
+                    "energyLimit": "3.09",
                     "hiddenParams": [],
                     "hiddenParamsTooltips": [],
                     "icon": "13001_Potential_01",
@@ -83132,6 +83135,7 @@
                         {},
                         {}
                     ],
+                    "energyLimit": "3.09",
                     "hiddenParams": [],
                     "hiddenParamsTooltips": [],
                     "icon": "13001_Potential_10",
@@ -114136,6 +114140,7 @@
                             "addAttrId": 14001011
                         }
                     ],
+                    "energyLimit": "13",
                     "hiddenParams": [],
                     "hiddenParamsTooltips": [],
                     "icon": "14001_Potential_01",
@@ -114291,6 +114296,7 @@
                             "buffId": 14003011
                         }
                     ],
+                    "energyLimit": "8",
                     "hiddenParams": [],
                     "hiddenParamsTooltips": [],
                     "icon": "14001_Potential_03",
@@ -131794,6 +131800,7 @@
                             ]
                         }
                     ],
+                    "energyLimit": "31.22",
                     "hiddenParams": [],
                     "hiddenParamsTooltips": [],
                     "icon": "14401_Potential_03",
