@@ -1562,6 +1562,36 @@ const checks = [
         },
     },
     {
+        heading: 'Chixia > Ink Brilliance',
+        check() {
+            const potential = findPotential('141', 514113);
+            const namespace = extractMethod(getHotfix(), 'namespace AIScript.Character._14101');
+            const config = extractMethod(namespace, 'public class Config_MainControl');
+            const main = extractMethod(namespace, 'public class ParallelScript_MainControl : ParallelScript');
+            const skill = extractMethod(namespace, 'public class SkillScript_Skill_MainControl : SkillAdvancedBase');
+            const perkLogic = extractMethod(main, 'private IEnumerator PerkLogic_P13()');
+            const onDamaged = extractMethod(main, 'protected override void OnSelfDamaged(AdventureActorReceiveDamageEvent damageEvent)');
+            const onAnticipationEnd = extractMethod(skill, 'private void OnAnticipationEnd()');
+            const buffSeconds = +config.match(/buffTime_P13 = FP\.op_Implicit\(([\d.]+)\)/)[1];
+            const addSeconds = +config.match(/addBuffTime_P13 = FP\.op_Implicit\(([\d.]+)\)/)[1];
+            const maxTriggers = +config.match(/maxTriggerTimes_P13 = (\d+)/)[1];
+            const loopSeconds = +config.match(/loopTime_Skill = FP\.op_Implicit\(([\d.]+)\)/)[1];
+            const p1Seconds = +config.match(/addSkillLoopTime_P1 = FP\.op_Implicit\(([\d.]+)\)/)[1];
+            const critExtendsBuff = perkLogic.includes('AddBuff(14113011') && perkLogic.includes('RemoveBuffByBuffId(14113011)')
+                && onDamaged.includes('_buffTime_P13 += Config_MainControl.addBuffTime_P13');
+            const skillDurationFixed = onAnticipationEnd.includes('_loopTime = Config_MainControl.loopTime_Skill')
+                && onAnticipationEnd.includes('_loopTime += Config_MainControl.addSkillLoopTime_P1')
+                && !skill.includes('14113011');
+            const active = critExtendsBuff && skillDurationFixed;
+
+            return {
+                active,
+                text: potential.desc,
+                detail: `crits add ${addSeconds}s to the ${buffSeconds}s 14113011 attack buff timer, up to ${maxTriggers} times, while the skill loop time stays ${loopSeconds}s (+${p1Seconds}s with Sleepless Flame) and never reads 14113011`,
+            };
+        },
+    },
+    {
         heading: 'Cosette > Nightscar Trace',
         check() {
             const potential = findPotential('142', 514202);

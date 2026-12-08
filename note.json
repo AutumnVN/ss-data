@@ -283,6 +283,10 @@
     "active": true,
     "text": "Increases the Attack Range of Purifying Flames (Main Skill). \u000bIncreases Skill DMG by <color=#0abec5>&Param1&</color>. This effect gradually diminishes over 3s."
   },
+  "Chixia > Ink Brilliance": {
+    "active": true,
+    "text": "Can dodge one more time. \u000bWhen casting Purifying Flames (Main Skill), increases &Param3& by <color=#ec6d21>&Param1&</color> for 3s.\u000bWhile the Main Skill is active, each Crit Hit increases the skill's duration by 1s, up to a total of 3s.\u000bParam2: &Param2& (BuffValue,Time)"
+  },
   "Cosette > Nightscar Trace": {
     "active": true,
     "text": "When any other friendly unit lands a Crit Hit, reduces the Cooldown of Nocturn Hooks (Main Skill) by <color=#0abec5>1</color>s, and leaves claw marks at the target's location, dealing <color=#0abec5>&Param1&</color> of Cosette's ATK as AoE Umbra Skill DMG and inflicting ##Umbra Mark: Gloom#2018#.\u000bThis effect can only be triggered 5 times per Skill cast."
