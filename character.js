@@ -276,6 +276,23 @@ async function main() {
 
     writeFileSync('./character.json', JSON.stringify(character, null, 4));
     writeFileSync('./unreleased.json', JSON.stringify(unreleased, null, 4));
+
+    const characterLite = {};
+    for (const [id, char] of Object.entries(character)) {
+        const potential = {};
+        for (const [group, list] of Object.entries(char.potential)) {
+            potential[group] = list.map(p => ({ id: p.id, name: p.name, desc: p.desc, params: p.params, hiddenParams: p.hiddenParams }));
+        }
+        characterLite[id] = {
+            name: char.name,
+            star: char.star,
+            element: char.element,
+            class: char.class,
+            attackType: char.attackType,
+            potential,
+        };
+    }
+    writeFileSync('./characterlite.json', JSON.stringify(characterLite));
 }
 
 main();
