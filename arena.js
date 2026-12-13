@@ -30,7 +30,7 @@ for (const arenaGroupId in INFINITYTOWER) {
     };
 }
 
-writeFileSync('./arena.json', JSON.stringify(arena, null, 4));
+writeFileSync('./arena.json', JSON.stringify(arena));
 
 function getArenaDiff(arenaGroupId) {
     const arenaDiffIds = Object.keys(INFINITYTOWERDIFFICULTY).filter(key => INFINITYTOWERDIFFICULTY[key].TowerId === +arenaGroupId);

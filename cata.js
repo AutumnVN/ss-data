@@ -47,7 +47,7 @@ for (const survivorId in VAMPIRESURVIVOR) {
     };
 }
 
-writeFileSync('./cata.json', JSON.stringify(cata, null, 4));
+writeFileSync('./cata.json', JSON.stringify(cata));
 
 function getZone(poolId, previewMonsterGroupId, bossId, weakTo, nameKey, index, type) {
     const monsterIds = PREVIEWMONSTERGROUP[previewMonsterGroupId]?.MonsterIds ? [...PREVIEWMONSTERGROUP[previewMonsterGroupId].MonsterIds] : [];

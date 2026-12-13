@@ -66,7 +66,6 @@ File.WriteAllText(
     outputPath,
     JsonSerializer.Serialize(output, new JsonSerializerOptions
     {
-        WriteIndented = true,
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
     }) + "\n"
 );

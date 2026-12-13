@@ -90,7 +90,7 @@ for (const drillId in JOINTDRILLCONTROL) {
     };
 }
 
-writeFileSync('./raid.json', JSON.stringify(raid, null, 4));
+writeFileSync('./raid.json', JSON.stringify(raid));
 
 function getJointDrillEffects(fcId, count) {
     const prefix = String(fcId || '').slice(0, 5);

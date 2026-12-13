@@ -19,4 +19,4 @@ for (const id in ITEM) {
     }
 }
 
-writeFileSync('./item.json', JSON.stringify(item, null, 4));
+writeFileSync('./item.json', JSON.stringify(item));

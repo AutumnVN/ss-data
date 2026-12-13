@@ -26,7 +26,7 @@ for (const id in GACHA) {
     };
 }
 
-writeFileSync('./gacha.json', JSON.stringify(gacha, null, 4));
+writeFileSync('./gacha.json', JSON.stringify(gacha));
 
 function getGachaPkg(pkgId) {
     return Object.keys(GACHAPKG)

@@ -96,7 +96,7 @@ for (const id in TRACEHUNTBOSS) {
     }
 }
 
-writeFileSync('./siege.json', JSON.stringify(siege, null, 4));
+writeFileSync('./siege.json', JSON.stringify(siege));
 
 function formatByDifficulty(floorGroups, valueFn) {
     const sorted = [...floorGroups].sort((a, b) => a.Difficult - b.Difficult);

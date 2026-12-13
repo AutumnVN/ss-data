@@ -22,7 +22,7 @@ for (const id in WORD) {
     };
 }
 
-writeFileSync('./word.json', JSON.stringify(word, null, 4));
+writeFileSync('./word.json', JSON.stringify(word));
 
 function getWordParams(id) {
     const params = collectParamsFrom(WORD[id]);

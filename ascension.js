@@ -24,7 +24,7 @@ for (const ascensionGroupId in STARTOWERGROUP) {
     };
 }
 
-writeFileSync('./ascension.json', JSON.stringify(ascension, null, 4));
+writeFileSync('./ascension.json', JSON.stringify(ascension));
 
 function getAscensionDiff(ascensionGroupId) {
     const ascensionDiffKeys = Object.keys(STARTOWER).filter(key => STARTOWER[key].GroupId === +ascensionGroupId);

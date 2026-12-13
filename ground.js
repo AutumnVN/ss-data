@@ -58,4 +58,4 @@ for (const typeId in WEEKBOSSTYPE) {
     };
 }
 
-writeFileSync('./ground.json', JSON.stringify(ground, null, 4));
+writeFileSync('./ground.json', JSON.stringify(ground));

@@ -71,7 +71,7 @@ for (const id in DISC) {
     };
 }
 
-writeFileSync('./disc.json', JSON.stringify(disc, null, 4));
+writeFileSync('./disc.json', JSON.stringify(disc));
 
 function getSource(id) {
     const source = [];

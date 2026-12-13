@@ -23,5 +23,5 @@ const characterId = {};
         return;
     }
 
-    writeFileSync('characterid.json', JSON.stringify(characterId, null, 4));
+    writeFileSync('characterid.json', JSON.stringify(characterId));
 })();

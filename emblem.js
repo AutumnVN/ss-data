@@ -109,4 +109,4 @@ for (const id in CHARGEMSLOTCONTROL) {
     }
 }
 
-writeFileSync('./emblem.json', JSON.stringify(emblem, null, 4));
+writeFileSync('./emblem.json', JSON.stringify(emblem));

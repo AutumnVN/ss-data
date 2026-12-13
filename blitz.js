@@ -117,7 +117,7 @@ for (const id in SCOREBOSSLEVEL) {
     }
 }
 
-writeFileSync('./blitz.json', JSON.stringify(blitz, null, 4));
+writeFileSync('./blitz.json', JSON.stringify(blitz));
 
 function getScoreBossGetControlDesc(id, lang = 'EN') {
     let result = LANG_SCOREBOSSGETCONTROL[SCOREBOSSGETCONTROL[id]?.Desc];

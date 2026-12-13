@@ -274,8 +274,8 @@ async function main() {
         }
     }
 
-    writeFileSync('./character.json', JSON.stringify(character, null, 4));
-    writeFileSync('./unreleased.json', JSON.stringify(unreleased, null, 4));
+    writeFileSync('./character.json', JSON.stringify(character));
+    writeFileSync('./unreleased.json', JSON.stringify(unreleased));
 
     const characterLite = {};
     for (const [id, char] of Object.entries(character)) {

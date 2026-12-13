@@ -153,4 +153,4 @@ function getAffixBuffIcons(aff) {
     return [...new Set(buffIcons)];
 }
 
-writeFileSync('./duel.json', JSON.stringify(duel, null, 4));
+writeFileSync('./duel.json', JSON.stringify(duel));
