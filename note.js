@@ -2325,6 +2325,8 @@ function clipText(text, max = 400) {
 
 function formatDiscordPayload(notifications) {
     const hasActive = notifications.some(item => item.active);
+    const behaviorCount = notifications.filter(item => item.type === 'behavior').length;
+    const textCount = notifications.filter(item => item.type === 'text').length;
 
     return {
         content: '<@393694671383166998>',
@@ -2332,6 +2334,7 @@ function formatDiscordPayload(notifications) {
         avatar_url: AVATAR_URL,
         embeds: [{
             title: 'stelladb',
+            description: `Total changes: ${notifications.length} | Behavior changes: ${behaviorCount} | Text changes: ${textCount}`,
             color: hasActive ? ACTIVE_COLOR : INACTIVE_COLOR,
             fields: notifications.map(item => {
                 const label = item.type === 'text'
