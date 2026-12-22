@@ -19,6 +19,7 @@ const CHARACTER = require('./character.json');
 const DISC = require('./disc.json');
 const EFFECT = require('./EN/bin/Effect.json');
 const EFFECTVALUE = require('./EN/bin/EffectValue.json');
+const BUFF = require('./EN/bin/Buff.json');
 const BUFFVALUE = require('./EN/bin/BuffValue.json');
 const ONCEADDITIONALATTRIBUTEVALUE = require('./EN/bin/OnceAdditionalAttributeValue.json');
 const SCRIPTPARAMETERVALUE = require('./EN/bin/ScriptParameterValue.json');
@@ -357,17 +358,18 @@ const checks = [
             const onEnable = extractMethod(parallel, 'public override void OnEnable(');
             const onReceive = extractMethod(parallel, 'private void OnReceiveDamage(');
             const squadBonus = onEnable.includes('de_All = true') && onEnable.includes('de_All = false');
-            const usesSquad = onReceive.includes('de_All ?');
+            const usesSquad = /de_All\s*\|\|\s*monsterAdventureActor\.buffComponent\.CheckBuffByBuffTag\(darkBuff_tag\)/.test(onReceive);
+            const darkBurn = BUFF['11090000'];
+            const darkBurnMatches = [darkBurn.BuffTag1, darkBurn.BuffTag2, darkBurn.BuffTag3].includes(crc32('DarkAnZhuo'));
             const usesBothChances = onReceive.includes('11005012') && onReceive.includes('11005011');
             const chances = [SCRIPTPARAMETERVALUE['11005011'].CommonData, SCRIPTPARAMETERVALUE['11005012'].CommonData].map(value => `${value / 10000}%`);
-            const checksBurn = onReceive.includes('11090000');
             const textBurn = potential.desc.includes('Umbra Burn');
-            const active = squadBonus && usesSquad && usesBothChances && !checksBurn && textBurn;
+            const active = squadBonus && usesSquad && darkBurnMatches && usesBothChances && textBurn;
 
             return {
                 active,
                 text: potential.desc,
-                detail: `the boosted chance uses de_All (whole squad Umbra) = ${usesSquad}; chances 11005011/11005012 = ${chances.join(' / ')}; the target's Dark Burn buff 11090000 is never checked = ${!checksBurn}; text says ${potential.params[1]} -> ${potential.params[2]} vs Umbra Burn = ${textBurn}`,
+                detail: `the boosted chance uses de_All (whole squad Umbra) or the target's Dark Burn tag (${darkBurnMatches}) = ${usesSquad}; chances 11005011/11005012 = ${chances.join(' / ')}; text says ${potential.params[1]} -> ${potential.params[2]} only vs Umbra Burn = ${textBurn}`,
             };
         },
     },
@@ -1987,25 +1989,6 @@ const checks = [
         },
     },
     {
-        heading: 'Kaede > Sisterly Composure',
-        check() {
-            const potential = findPotential('121', 512112);
-            const namespace = extractMethod(getHotfix(), 'namespace AIScript.Character._12101');
-            const main = extractMethod(namespace, 'public class ParallelScript_MainControl : ParallelScript');
-            const onEnable = extractMethod(main, 'public override void OnEnable()');
-            const extraCharge = /HavePersonalPerk\(_actor\.dataID, 512112, out var perkLevel\)[\s\S]*?SetSkillTotalSection\(ActionKey\.A, skillCD\.originalTotalSectionAmount \+ 1, forceMaxSection: true\)/.test(onEnable);
-            const onDodge = extractMethod(main, 'private void OnCastSkillEnd_P12(IEvent evt)');
-            const buffOnly = onDodge.includes('AddBuff(12112001');
-            const active = extraCharge && buffOnly && !/dodge one more time/i.test(potential.desc);
-
-            return {
-                active,
-                text: potential.desc,
-                detail: `perk 512112 raises the dodge section total by 1 in ParallelScript_MainControl.OnEnable, so kaede has 2 dodge charges and the text has no extra dodge line`,
-            };
-        },
-    },
-    {
         heading: 'Suntide Willow > Skill: Luminous Leaper',
         check() {
             const namespace = extractMethod(getHotfix(), 'namespace AIScript.Character._16001');
@@ -2198,23 +2181,6 @@ const checks = [
                 active,
                 text: skill.desc,
                 detail: `OnPlayerActorDamaged checks main ventus = ${checksMain}; text says only the main ventus trekker's damage counts`,
-            };
-        },
-    },
-    {
-        heading: 'Dream Factory of ☆Truth > Dream Factory of ☆Truth',
-        check() {
-            const skill = DISC['214032'].mainSkill;
-            const effect = EFFECT['4032021'];
-            const buff = BUFFVALUE['4032021'];
-            const active = buff.Effects.includes(4032021)
-                && effect.Trigger === 1
-                && effect.Target1 === 2;
-
-            return {
-                active,
-                text: skill.desc,
-                detail: `effect 4032021 Trigger = ${effect.Trigger}; Target1 = ${effect.Target1}`,
             };
         },
     },
