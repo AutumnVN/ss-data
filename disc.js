@@ -10,6 +10,7 @@ const SECONDARYSKILL = require('./EN/bin/SecondarySkill.json');
 const SUBNOTESKILL = require('./EN/bin/SubNoteSkill.json');
 const SUBNOTESKILLPROMOTEGROUP = require('./EN/bin/SubNoteSkillPromoteGroup.json');
 const ATTRIBUTE = require('./EN/bin/Attribute.json');
+const DISCCOMPOSITEATTRIBUTE = require('./EN/bin/DiscCompositeAttribute.json');
 const DISCEXTRAATTRIBUTE = require('./EN/bin/DiscExtraAttribute.json');
 const EFFECT = require('./EN/bin/Effect.json');
 const EFFECTVALUE = require('./EN/bin/EffectValue.json');
@@ -47,6 +48,47 @@ const KR_MAINSKILL = require('./KR/language/ko_KR/MainSkill.json');
 const KR_SECONDARYSKILL = require('./KR/language/ko_KR/SecondarySkill.json');
 const KR_SUBNOTESKILL = require('./KR/language/ko_KR/SubNoteSkill.json');
 const characterId = require('./characterid.json');
+
+const DISC_ATTRIBUTE_FIELDS = {
+    Atk: { label: 'ATK' },
+    Def: { label: 'DEF' },
+    Hp: { label: 'HP' },
+    HitRate: { label: 'Accuracy', percent: true },
+    CritRate: { label: 'Crit Rate', percent: true },
+    CritPower: { label: 'Crit DMG', percent: true },
+    DefPierce: { label: 'DEF PEN' },
+    WEE: { label: 'Aqua DMG', percent: true },
+    FEE: { label: 'Ignis DMG', percent: true },
+    SEE: { label: 'Terra DMG', percent: true },
+    AEE: { label: 'Ventus DMG', percent: true },
+    LEE: { label: 'Lux DMG', percent: true },
+    DEE: { label: 'Umbra DMG', percent: true },
+    WEERCD: { label: 'Aqua DMG Taken', percent: true },
+    FEERCD: { label: 'Ignis DMG Taken', percent: true },
+    SEERCD: { label: 'Terra DMG Taken', percent: true },
+    AEERCD: { label: 'Ventus DMG Taken', percent: true },
+    LEERCD: { label: 'Lux DMG Taken', percent: true },
+    DEERCD: { label: 'Umbra DMG Taken', percent: true },
+    ToughnessDamageAdjust: { label: 'Resilience Break Efficiency', percent: true },
+    GENDMG: { label: 'DMG Dealt', percent: true },
+    FINALDMG: { label: 'Final DMG', percent: true },
+    GENDMGRCD: { label: 'Final DMG Taken', percent: true },
+    Suppress: { label: 'VUL Exploit', percent: true },
+    NORMALDMG: { label: 'Auto Attack DMG', percent: true },
+    SKILLDMG: { label: 'Skill DMG', percent: true },
+    ULTRADMG: { label: 'Ultimate DMG', percent: true },
+    OTHERDMG: { label: 'Other DMG', percent: true },
+    RCDNORMALDMG: { label: 'Auto Attack DMG Taken', percent: true },
+    RCDSKILLDMG: { label: 'Skill DMG Taken', percent: true },
+    RCDULTRADMG: { label: 'Ultimate DMG Taken', percent: true },
+    RCDOTHERDMG: { label: 'Other DMG Taken', percent: true },
+    MARKDMG: { label: 'Mark DMG', percent: true },
+    RCDMARKDMG: { label: 'Mark DMG Taken', percent: true },
+    SUMMONDMG: { label: 'Minion DMG', percent: true },
+    RCDSUMMONDMG: { label: 'Minion DMG Taken', percent: true },
+    PROJECTILEDMG: { label: 'Derivative DMG', percent: true },
+    RCDPROJECTILEDMG: { label: 'Derivative DMG Taken', percent: true },
+};
 
 const disc = {};
 
@@ -393,43 +435,59 @@ function getSupportNote(id) {
 
 
 
+function getStatAttributes(row) {
+    const stats = {};
+
+    for (const [field, value] of Object.entries(row)) {
+        if (!value || field === 'Id' || field === 'GroupId' || field === 'lvl' || field === 'Break') continue;
+
+        const config = DISC_ATTRIBUTE_FIELDS[field];
+        if (!config) throw new Error(`Unknown disc attribute field: ${field}`);
+        stats[config.label] = config.percent ? `${value / 100}%` : value;
+    }
+
+    return stats;
+}
+
+function getCompositeStat(effectId) {
+    const value = EFFECTVALUE[effectId];
+    const effectType = EFFECT_TYPE[value.EffectType];
+
+    if (effectType === 'ELEMENTTYPE_ATTR_FIX') {
+        const element = LANG_UITEXT[`UIText.T_Element_Attr_${value.EffectTypeSecondSubtype}.1`];
+        return [`${element} ${ATTR_TYPE[value.EffectTypeFirstSubtype]}`, `${Math.round(+value.EffectTypeParam1 * 1000000) / 10000}%`];
+    }
+
+    throw new Error(`Unknown disc composite attribute effect type: ${effectType} (${effectId})`);
+}
+
 function getStats(id) {
+    const compositeByRow = {};
+
+    for (const row of Object.values(DISCCOMPOSITEATTRIBUTE)) {
+        if (row.GroupId === +id) compositeByRow[row.Id] = row;
+    }
+
     return Object.keys(ATTRIBUTE)
         .filter(key => ATTRIBUTE[key].GroupId === +id)
+        .sort((a, b) => +a - +b)
         .map(key => {
-            const attr = ATTRIBUTE[key];
-            return {
-                HP: attr.Hp || undefined,
-                ATK: attr.Atk || undefined,
-                DEF: attr.Def || undefined,
-                "Crit Rate": attr.CritRate ? attr.CritRate / 100 + '%' : undefined,
-                "Crit DMG": attr.CritPower ? attr.CritPower / 100 + '%' : undefined,
-                "Auto Attack DMG": attr.NORMALDMG ? attr.NORMALDMG / 100 + '%' : undefined,
-                "Skill DMG": attr.SKILLDMG ? attr.SKILLDMG / 100 + '%' : undefined,
-                "Ultimate DMG": attr.ULTRADMG ? attr.ULTRADMG / 100 + '%' : undefined,
-                "Other DMG": attr.OTHERDMG ? attr.OTHERDMG / 100 + '%' : undefined,
-                "Mark DMG": attr.MARKDMG ? attr.MARKDMG / 100 + '%' : undefined,
-                "Derivative DMG": attr.PROJECTILEDMG ? attr.PROJECTILEDMG / 100 + '%' : undefined,
-                "Minion DMG": attr.SUMMONDMG ? attr.SUMMONDMG / 100 + '%' : undefined,
-                "Aqua DMG": attr.WEE ? attr.WEE / 100 + '%' : undefined,
-                "Ignis DMG": attr.FEE ? attr.FEE / 100 + '%' : undefined,
-                "Terra DMG": attr.SEE ? attr.SEE / 100 + '%' : undefined,
-                "Ventus DMG": attr.AEE ? attr.AEE / 100 + '%' : undefined,
-                "Lux DMG": attr.LEE ? attr.LEE / 100 + '%' : undefined,
-                "Umbra DMG": attr.DEE ? attr.DEE / 100 + '%' : undefined,
-            };
+            const stats = getStatAttributes(ATTRIBUTE[key]);
+            const composite = compositeByRow[key];
+
+            if (composite) {
+                const [label, value] = getCompositeStat(composite.EffectId);
+                stats[label] = value;
+            }
+
+            return stats;
         });
 }
 
 function getDupes(id) {
     return Object.keys(DISCEXTRAATTRIBUTE)
         .filter(key => DISCEXTRAATTRIBUTE[key].GroupId === +id)
-        .map(key => {
-            const attr = DISCEXTRAATTRIBUTE[key];
-            return {
-                ATK: attr.Atk,
-            };
-        });
+        .map(key => getStatAttributes(DISCEXTRAATTRIBUTE[key]));
 }
 
 function getUpgrades(id) {
