@@ -87,7 +87,9 @@ function getArenaMonster(previewMonsterGroupId, monsterLv, stage, scoreSwitch) {
 
     return monsterIds.map(monsterId => {
         const monster = MONSTER[monsterId];
-        const monsterManual = MONSTERMANUAL[MONSTERSKIN[monster.FAId].MonsterManual];
+        const skin = MONSTERSKIN[monster.FAId];
+        const manualId = skin.MonsterManual ?? getModelManualId(skin);
+        const monsterManual = MONSTERMANUAL[manualId];
         const monsterValueTemplateAdjust = MONSTERVALUETEMPLETEADJUST[monster.Templete];
         const monsterValueTemplate = MONSTERVALUETEMPLETE[Object.keys(MONSTERVALUETEMPLETE).filter(key => key === `${monsterValueTemplateAdjust.TemplateId * 1000 + monsterLv * 10 + stage}`)[0]];
 
@@ -121,6 +123,18 @@ function getArenaMonster(previewMonsterGroupId, monsterLv, stage, scoreSwitch) {
             },
         };
     });
+}
+
+function getModelManualId(skin) {
+    const manualIds = new Set(Object.values(MONSTERSKIN)
+        .filter(other => other.MonsterManual && other.Model === skin.Model)
+        .map(other => other.MonsterManual));
+
+    if (manualIds.size !== 1) {
+        throw new Error(`Ambiguous MonsterManual for skin ${skin.Id} (${skin.Model}): ${[...manualIds].join(', ')}`);
+    }
+
+    return [...manualIds][0];
 }
 
 function getArenaSeason(controlId) {
