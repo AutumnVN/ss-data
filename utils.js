@@ -150,8 +150,8 @@ const SPECIAL_ATTR_TYPE = {
 };
 
 const PLAYER_ATTR_TYPE = {
-    0: 'ADD_ENERGY',
-    1: 'FRONT_ADD_ENERGY',
+    0: 'Charge Efficiency (Support)',
+    1: 'Charge Efficiency (Main)',
     2: 'ADSORPTION_CHANGE',
 };
 
