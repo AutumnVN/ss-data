@@ -1,418 +1,527 @@
 {
   "Amber > Greed Gunfire": {
     "active": true,
+    "isBug": true,
     "text": "When Amber lands &Param4& Crit Hits, immediately fully reloads the magazine, and increases Auto Attack DMG by <color=#ec6d21>&Param1&</color> for &Param2&s.\u000bThis effect can only be triggered once every &Param3&s."
   },
   "Amber > Overloaded Spark": {
     "active": true,
+    "isBug": true,
     "text": "Casting Spark of Finality resets Skill Cooldown. Within &Param1&s after the Ultimate ends, reduces Amber's Skill Cooldown by 50% and increases &Param3& by <color=#ec6d21>&Param2&</color>."
   },
   "Tilia > Ultimate: Glorious Smite": {
     "active": true,
+    "isBug": true,
     "text": "Leaps and slams down onto the ground, dealing <color=#fb8037>&Param1&</color> of ATK as Lux Ultimate DMG in a large area. Meanwhile, creates a sphere that deals <color=#fb8037>&Param2&</color> of ATK as AoE Lux Skill DMG and inflicts ##Lux Mark: Radiance#2016# for 8s."
   },
   "Tilia > Aegis Blessing": {
     "active": true,
+    "isBug": true,
     "text": "When &Param1& (Main Skill) deals DMG, there is a &Param2& chance to increase the squad's &Param6& by <color=#ec6d21>&Param3&</color> for &Param4&s, up to &Param5& stacks."
   },
   "Tilia > Holy Inscription": {
     "active": true,
+    "isBug": true,
     "text": "When Aegis of Light hits a target, summons a Lux sphere lasting for 8s, up to 4 Lux spheres can be created. \u000bIncreases the Lux DMG taken by targets within the sphere by <color=#0abec5>&Param2&</color> and inflicts ##Lux Mark: Radiance#2016# on them.\u000bParam1: &Param1& (Skill,Title) \u000bParam3: &Param3& (EffectValue,EffectTypeFirstSubtype)"
   },
   "Tilia > Perfect Spiral": {
     "active": true,
+    "isBug": true,
     "text": "Aegis of Light shields the main Trekker and then ricochets.\u000bUpon hitting the main Trekker, it creates a Lightning Array: Deals <color=#0abec5>&Param2& of Tilia's ATK</color> as AoE Lux Skill DMG and increases the Skill DMG taken by nearby enemies by <color=#0abec5>&Param3&</color>, lasting for &Param4&s. Stacks up to &Param5& times.\u000bParam1: &Param1& (Skill,Title) \u000bParam6: &Param6& (EffectValue,EffectTypeFirstSubtype)"
   },
   "Tilia > Knight's Seal": {
     "active": true,
+    "isBug": false,
     "text": "When an ally triggers a Lux Mark, increases the squad's &Param4& by <color=#ec6d21>&Param1&</color> for &Param2&s, and grants Tilia &Param3& Energy."
   },
   "Tilia > Revealed Flaw": {
     "active": true,
+    "isBug": true,
     "text": "When Aegis of Light hits a target with HP below <color=#ec6d21>&Param2&</color>, it creates a Lightning Array: Deals &Param3& of Tilia's ATK as AoE Lux Skill DMG and increases the Skill DMG they take by &Param4& for &Param5&s, stacking up to &Param6& times.\u000bThis effect can only be triggered once every &Param8&s.\u000bParam1: &Param1& (Skill,Title) \u000bParam7: &Param7& (EffectValue,EffectTypeFirstSubtype)"
   },
   "Kasimira > Heated Battle": {
     "active": true,
+    "isBug": true,
     "text": "After casting Precision Strike (Support Skill), a burning bomb crater remains on the battlefield, dealing <color=#0abec5>&Param1& of ATK</color> as AoE Ignis Skill DMG every <color=#0abec5>0.5</color>s for a total of 8s, and inflicting ##Ignis Mark: Sacred Flame#2013#."
   },
   "Kasimira > Gradual Heat-Up": {
     "active": true,
+    "isBug": false,
     "text": "Sweeping Blast (Ultimate) can inflict ##Ignis Mark: Sacred Flame#2013#. \u000bAlso increases Kasimira's &Param3& by <color=#ec6d21>&Param2&</color>.\u000bParam1: &Param1& (ScriptParameter,CommonData)"
   },
   "Firenze > High Risk": {
     "active": true,
+    "isBug": true,
     "text": "When Firenze deals Skill DMG, there is a &Param2& chance to deal an additional <color=#ec6d21>&Param1&</color> of ATK as Umbra Skill DMG. The chance is increased to &Param3& if the target is inflicted with ##Umbra Burn#2028#. This effect can only be triggered &Param4& times every second."
   },
   "Iris > Vector: Shatter": {
     "active": true,
+    "isBug": true,
     "text": "When &Param10& (Main Skill) hits a target, deals an additional <color=#0abec5>&Param1& of ATK</color> as AoE Aqua Skill DMG. \u000bWhen &Param4& hits a target, deals an additional <color=#0abec5>&Param2& of ATK</color> as AoE Aqua Skill DMG and inflicts ##Frozen#1002# to the target for &Param3&s. \u000bThis effect can only be triggered once every 12s."
   },
   "Iris > Oops I Did It Again": {
     "active": true,
+    "isBug": true,
     "text": "Increases Frost Arrows' Auto Attack DMG by <color=#ec6d21>&Param1&</color>, allowing them to pierce through targets.\u000bParam10: &Param10& (Skill,Title)"
   },
   "Iris > Cold Snap": {
     "active": true,
+    "isBug": true,
     "text": "When Iris changes a target's status from ##Chill#1027# to ##Frozen#1002#, reduces &Param4& (Main Skill)'s Cooldown by &Param1&s. Also increases &Param5& by <color=#ec6d21>&Param2&</color> for &Param3&s. This effect can only be triggered once every 12s."
   },
   "Iris > Keep Strangers at Bay": {
     "active": true,
+    "isBug": true,
     "text": "When Iris is hit by a melee strike, deals <color=#ec6d21>&Param1& of ATK</color> as AoE Aqua Skill DMG and inflicts ##Frozen#1002# on nearby targets for &Param2&s. This effect can only be triggered once every &Param3&s.\u000bParam10: &Param10& (Skill,Title)"
   },
   "Iris > Prolonged Winter": {
     "active": true,
+    "isBug": true,
     "text": "Increases the duration of Glacier Array by 50% and its Skill DMG by <color=#ec6d21>&Param1&</color>.\u000bParam10: &Param10& (Skill,Title)"
   },
   "Iris > Gleaming Snow": {
     "active": true,
+    "isBug": true,
     "text": "While &Param10& (Ultimate) is active, each time a target is killed, increases &Param2& by <color=#ec6d21>&Param1&</color>."
   },
   "Noya > Wind Glaive": {
     "active": true,
+    "isBug": true,
     "text": "Increases major sword auras' Attack Range, and increases their &Param2& by <color=#ec6d21>&Param1&</color>."
   },
   "Noya > Leaf Barrier": {
     "active": true,
+    "isBug": true,
     "text": "Increases major sword auras' &Param2& by <color=#ec6d21>&Param1&</color>. Also slightly reduces the target's Movement SPD."
   },
   "Noya > Cyclone Blades": {
     "active": true,
+    "isBug": true,
     "text": "When Noya triggers ##Ventus Mark: Breeze#2017#, increases her &Param1& by <color=#ec6d21>&Param2&</color> for &Param3&s."
   },
   "Shimiao > Cascade Glow": {
     "active": true,
+    "isBug": true,
     "text": "In Phase 2, increases the &Param10& dealt to targets with ##Chill#1027#/##Frozen#1002# by <color=#ec6d21>&Param1&</color>. The lower the target's HP, the higher the DMG, up to a <color=#ec6d21>&Param9&</color>.\u000bParam2: &Param2& (OnceAdditionalAttribute,Value1) \u000bParam3: &Param3& (OnceAdditionalAttribute,Value1) \u000bParam4: &Param4& (OnceAdditionalAttribute,Value1) \u000bParam5: &Param5& (OnceAdditionalAttribute,Value1) \u000bParam6: &Param6& (OnceAdditionalAttribute,Value1) \u000bParam7: &Param7& (OnceAdditionalAttribute,Value1) \u000bParam8: &Param8& (OnceAdditionalAttribute,Value1)"
   },
   "Shimiao > Rain Whisper: Light": {
     "active": true,
+    "isBug": true,
     "text": "While Aqua Aide (Support Skill) is active, Shimiao follows the Main Trekker and launches attacks, increasing the next water blade's &Param1& by <color=#0abec5>&Param2&</color> every 1.5s."
   },
   "Shimiao > Wave Rider": {
     "active": true,
+    "isBug": true,
     "text": "When casting Flood Mantra (Ultimate), increases the &Param10& dealt to targets inflicted with ##Chill#1027#/##Frozen#1002# by <color=#ec6d21>&Param1&</color>. The lower the target's HP, the higher the DMG, up to a <color=#ec6d21>&Param9&</color>.\u000bParam2: &Param2& (OnceAdditionalAttribute,Value1) \u000bParam3: &Param3& (OnceAdditionalAttribute,Value1) \u000bParam4: &Param4& (OnceAdditionalAttribute,Value1) \u000bParam5: &Param5& (OnceAdditionalAttribute,Value1) \u000bParam6: &Param6& (OnceAdditionalAttribute,Value1) \u000bParam7: &Param7& (OnceAdditionalAttribute,Value1) \u000bParam8: &Param8& (OnceAdditionalAttribute,Value1)"
   },
   "Chaton > Efficient Use": {
     "active": true,
+    "isBug": true,
     "text": "When a Bouncing Bomb runs out of bounces, it returns to Chaton and grants her Spark.\u000bWhen holding &Param1& (Main Skill), Chaton consumes Spark to increase her &Param2& by <color=#ec6d21>&Param3&</color> for &Param4&s and throws an Explosive Bomb at the target, dealing <color=#ec6d21>&Param5&</color> of ATK as AoE Ignis Skill DMG.\u000bThe Explosive Bomb cannot bounce."
   },
   "Chaton > Energy Overflow": {
     "active": true,
+    "isBug": true,
     "text": "When Chaton's Energy is full, increases her &Param1& by <color=#ec6d21>&Param2&</color> for &Param3&s."
   },
   "Firefly > Flash Resonance": {
     "active": true,
+    "isBug": true,
     "text": "Whenever Avalanche: Floating Cannons hit a target afflicted with ##Lux Mark#1015#, increases the squad's &Param4& by <color=#ec6d21>&Param1&</color> for &Param2&s, stacking up to &Param3& times."
   },
   "Firefly > Lightforged Blade": {
     "active": true,
+    "isBug": true,
     "text": "When the Main Trekker triggers ##Lux Mark#1015#, Firefly gains 1 stack of Glow. When ##Lucent#4028# is generated afterwards, Firefly gains 1 stack of Halo. Both effects can stack up to &Param7& times.\u000bWhen casting &Param1& (Support Skill), Firefly consumes all stacks of Glow and Halo. For the current ##Sword Form#4031#'s active duration, increases Avalanche: Flying Blade's &Param3& by <color=#ec6d21>&Param2&</color> for each stack of Glow consumed; increases Avalanche: Flying Blade's &Param6& by <color=#ec6d21>&Param5&</color> for each stack of Halo consumed.\u000bParam4: &Param4& (BuffValue,LaminatedNum)"
   },
   "Ridge > Hardened Cone": {
     "active": true,
+    "isBug": true,
     "text": "Increases Ridge's &Param1& by <color=#ec6d21>&Param2&</color> and her Auto Attack's &Param3& by an additional <color=#ec6d21>&Param4&</color>."
   },
   "Ridge > Power Slide": {
     "active": true,
+    "isBug": false,
     "text": "Ridge can dodge one more time. When dodging, increases her &Param1& by <color=#ec6d21>&Param2&</color> for &Param3&s.\u000bParam4: &Param4& (BuffValue,LaminatedNum)"
   },
   "Ridge > Hasty Growth": {
     "active": true,
+    "isBug": true,
     "text": "Increases Seed Orb's duration by <color=#0abec5>50%</color> and its &Param1& by <color=#0abec5>&Param2&</color>. Can also inflict ##Terra Mark: Earth Vein#2029#."
   },
   "Ridge > Needle Seed": {
     "active": true,
+    "isBug": true,
     "text": "When casting Floral Storm (Support Skill), increases Ridge's Skill DMG by <color=#ec6d21>&Param2&</color> every 0.5s. Resets when the skill ends.\u000bParam1: &Param1& (OnceAdditionalAttribute,AttributeType1)"
   },
   "Ridge > Cone Bomb": {
     "active": true,
+    "isBug": true,
     "text": "Increases &Param1& of Seed Orb by <color=#ec6d21>&Param2&</color>.\u000bWhen Seed Orb deals DMG, fires 1 seed to the nearest target, dealing <color=#ec6d21>&Param3& of ATK</color> as Terra Skill DMG."
   },
   "Jinglin > Energy Storage: Bind": {
     "active": true,
+    "isBug": true,
     "text": "Reduces the Cooldown of &Param1& (Main Skill) by <color=#0abec5>&Param2&</color>s. \u000bCasting the Main Skill will automatically launch continuous attacks on the target until available charges run out."
   },
   "Jinglin > Energy Storage: Knot": {
     "active": true,
+    "isBug": true,
     "text": "After casting &Param1& (Main Skill), increases the DMG Multiplier of the next Skill by <color=#0abec5>&Param2&</color>, up to 3 stacks.\u000bAt 3 stacks, casting the Main Skill again will remove the buff.\u000bParam3: &Param3& (HitDamage,Skill) \u000bParam4: &Param4& (HitDamage,Skill)"
   },
   "Jinglin > Thunderbolt: Character": {
     "active": true,
+    "isBug": true,
     "text": "When targets enter or leave the Lightning Domain, <color=#0abec5>stuns</color> them for 1s, and increases the Lux DMG they take by <color=#0abec5>&Param2&</color> for &Param3&s.\u000bParam1: &Param1& (BuffValue,Time) \u000bParam4: &Param4& (EffectValue,EffectTypeFirstSubtype)"
   },
   "Coronis > Spiritual Tome": {
     "active": true,
+    "isBug": true,
     "text": "When Coronis deals DMG to a target with the horizontal sweep of the Support Skill Bone Chain, launches a second sweep, dealing <color=#ec6d21>&Param1& of ATK</color> as Umbra Skill DMG.\u000bWhile casting the Support Skill Bone Chain, increases the &Param3& of the horizontal sweep and Shadow Scythes by <color=#ec6d21>&Param2&</color>."
   },
   "Nanoha > Growth Tempest": {
     "active": true,
+    "isBug": true,
     "text": "After Nanoha deals DMG with Auto Attacks <color=#0abec5>3</color> times, deals an additional <color=#0abec5>&Param1& of ATK</color> as AoE Ventus Auto Attack DMG."
   },
   "Nanoha > Sun Chaser": {
     "active": true,
+    "isBug": true,
     "text": "When Nanoha deals DMG, there is a 30% chance to increase her &Param4& by <color=#ec6d21>&Param1&</color> and &Param5& by <color=#ec6d21>&Param2&</color> for &Param3&s."
   },
   "Nanoha > Splendid Vortex": {
     "active": true,
+    "isBug": true,
     "text": "When Flowers Dance (Main Skill) triggers a ##Ventus Mark#1017#, increases &Param4& by <color=#ec6d21>&Param1&</color> for &Param2&s, stacking up to &Param3& times."
   },
   "Nanoha > Blooming Flowers": {
     "active": true,
+    "isBug": true,
     "text": "When Nanoha triggers ##Ventus Mark#1017#, increases her &Param3& by <color=#ec6d21>&Param1&</color> for &Param2&s, stacking up to &Param4& times."
   },
   "Nanoha > Unfulfilled Enthusiasm": {
     "active": true,
+    "isBug": true,
     "text": "Shurikens from Flowers Bloom (Support Skill) inflict Marks additionally, stacking up to <color=#0abec5>12</color> times.\u000bWhen the exploding sunflower disappears, it detonates all Marks, dealing <color=#0abec5>&Param1& of ATK</color> as Ventus Skill DMG. Each stack increases the DMG by <color=#0abec5>&Param2&</color>."
   },
   "Nanoha > Blossom Rhyme": {
     "active": true,
+    "isBug": true,
     "text": "The clones now follow the main Trekker into combat.\u000bIncreases the clones' &Param2& by <color=#ec6d21>&Param1&</color>."
   },
   "Nanoha > Rejuvenating Spring": {
     "active": true,
+    "isBug": true,
     "text": "When Nanoha triggers ##Ventus Mark#1017#, her ATK is increased by <color=#0abec5>&Param1&</color> for &Param2&s."
   },
   "Canace > Erratic Weather": {
     "active": true,
+    "isBug": true,
     "text": "Increases Canace's &Param1& by <color=#0abec5>30%</color>. There is 25% chance to fire additional Ventus-imbued bullets with Auto Attacks."
   },
   "Ann > Wind's Breath": {
     "active": true,
+    "isBug": true,
     "text": "When ##Bubble#4013# is on the battlefield, if Ann deals DMG, there is a <color=#0abec5>25%</color> chance to create a Wind Burst.\u000bWhen a Wind Burst is created, increases the squad's &Param2& by <color=#0abec5>&Param3&</color> for &Param4&s.\u000bParam1: &Param1& (HitDamage,Skill)"
   },
   "Ann > Grand Debut": {
     "active": true,
+    "isBug": true,
     "text": "When summoning ##Bubble#4013#, increases the squad's &Param1& by <color=#0abec5>&Param2&</color> for &Param3&s.\u000bWhen a squadmate triggers a ##Ventus Mark#1017#, ##Bubble#4013# will fire an additional laser beam, dealing <color=#0abec5>&Param4&</color> of ATK as Ventus Minion DMG."
   },
   "Ann > Wind's Track": {
     "active": true,
+    "isBug": true,
     "text": "Ann can dodge through barriers.\u000bWhen Ann dodges through barriers, increases all other friendly units' &Param1& by <color=#ec6d21>&Param2&</color> for &Param3&s."
   },
   "Freesia > Doomsday Blessing": {
     "active": true,
+    "isBug": true,
     "text": "When &Param10& (Main Skill) ends, increases Freesia's ATK by <color=#ec6d21>&Param1&</color> for &Param2&s."
   },
   "Freesia > Elemental Sublimation": {
     "active": true,
+    "isBug": true,
     "text": "Casting &Param10& (Main Skill) increases the DMG of the next Ultimate's Ultimate DMG by <color=#ec6d21>&Param1&</color>. While Freesia is in ##Berserk#2014#, increases her Auto Attack DMG by <color=#ec6d21>&Param2&</color>, up to &Param3& stacks.\u000bParam9: &Param9& (Skill,Title)"
   },
   "Freesia > Desperate Counterattack": {
     "active": true,
+    "isBug": true,
     "text": "Freesia can dodge one more time.\u000bWhen Freesia triggers ##Aqua Mark: Torrent#1018#, she gains <color=#ec6d21>&Param1&</color> Energy. This effect can only be triggered once every &Param2&s.\u000bParam10: &Param10& (Skill,Title)"
   },
   "Freesia > Frost Warning": {
     "active": true,
+    "isBug": true,
     "text": "When Freesia hits targets inflicted with ##Chill#1027#/##Frozen#1002#, deals an additional <color=#0abec5>&Param1& of ATK</color> as AoE Aqua Skill DMG.\u000bParam10: &Param10& (Skill,Title)"
   },
   "Freesia > Ocean of Law": {
     "active": true,
+    "isBug": false,
     "text": "While Freesia is in ##Berserk#2014#, after her Auto Attacks hit targets inflicted with ##Chill#1027#/##Frozen#1002#, increases her ATK by <color=#ec6d21>&Param1&</color> for &Param2&s, stacking up to &Param3& times.\u000bParam10: &Param10& (Skill,Title)"
   },
   "Flora > Perfect Acting": {
     "active": true,
+    "isBug": true,
     "text": "When casting Flutter Flare (Support Skill), increases the main Trekker's &Param4& by <color=#ec6d21>&Param1&</color> for &Param2&s. \u000bWhen the main Trekker lands a Crit Hit, spawns a ##Scorched Butterfly#2019#, dealing <color=#ec6d21>&Param3& of ATK</color> as Ignis Skill DMG. This effect can only be triggered once per second."
   },
   "Teresa > Muddy Engulf": {
     "active": true,
+    "isBug": true,
     "text": "When Teresa deals Skill DMG, increases the target's &Param3& by <color=#ec6d21>&Param1&</color> for &Param4&s.\u000bIf the target does not have broken resilience, increases their &Param3& by <color=#ec6d21>&Param2&</color> instead."
   },
   "Teresa > Hold On!": {
     "active": true,
+    "isBug": true,
     "text": "While Surging Shield is active, increases the main Trekker's &Param2& by <color=#ec6d21>&Param1&</color>.\u000bWhen the main Trekker is attacked, reduces the Cooldown of Billowing Tide (Support Skill) by 1s. This effect can only be triggered once every 4s."
   },
   "Teresa > How About This!": {
     "active": true,
+    "isBug": true,
     "text": "When the main Aqua Trekker within Tidal Domain deals DMG, there is a 50% chance to create a geyser at the target's location, dealing <color=#ec6d21>&Param1& of ATK</color> as AoE Aqua Skill DMG and inflicting ##Aqua Mark: Torrent#2008#."
   },
   "Donna > Condensation Orbs": {
     "active": true,
+    "isBug": true,
     "text": "When the ##Advertising Doll#4017# disappears, extends the duration of ##Agile#2015# State by <color=#0abec5>&Param2&</color>s.\u000bWhile ##Agile#2015# State is active, every 10 Auto Attacks generate 1 water orb, accumulating up to <color=#0abec5>7</color> orbs. When ##Agile#2015# State ends, the next Auto Attack fires all water orbs to pierce through the target, with each orb dealing <color=#0abec5>&Param1&</color> of ATK as Aqua Skill DMG.\u000bParam10: &Param10& (Skill,Title)"
   },
   "Donna > Freezing Stasis": {
     "active": true,
+    "isBug": true,
     "text": "Each time &Param10& (Ultimate) hits a target inflicted with ##Frozen#1002#/##Chill#1027#, increases rain of arrows' duration by &Param1&s and its &Param3& dealt by <color=#ec6d21>&Param2&</color>. This effect can only be triggered &Param4& times."
   },
   "Minova > Skill: Syou: Pulsar Streak": {
     "active": true,
+    "isBug": true,
     "text": "Swings the baseball bat, dealing <color=#fb8037>&Param1&</color> of ATK as Lux Skill DMG. Then, activates the second phase, Two Base Hit: Charges at the target, delivering rapid strikes. Hold to deal <color=#fb8037>&Param2&</color> of ATK as Lux Skill DMG every 0.3s for a total of 3s. Finishes with a powerful smash, dealing <color=#fb8037>&Param3&</color> of ATK as Lux Skill DMG.\u000bBoth Syou: Pulsar Streak (Main Skill) and Two Base Hit can trigger ##Lux Mark#1015# and summon a Thunderbolt, dealing &Param4& of ATK as Lux Mark DMG."
   },
   "Minova > Unyielding Strength": {
     "active": true,
+    "isBug": true,
     "text": "When Minova hits a target with an Auto Attack, increases her next Main Skill's Skill DMG by <color=#ec6d21>&Param2&</color>, stacking up to &Param3& times.\u000bParam1: &Param1& (Skill,Title) \u000bParam4: &Param4& (Effect,EffectTypeFirstSubtype)"
   },
   "Minova > Board Tricks": {
     "active": true,
+    "isBug": true,
     "text": "Increases the DMG Multiplier of &Param1& (Main Skill) by <color=#0abec5>&Param2&</color>.\u000bWhen ##Lux Mark#1015# is triggered, increases the Skill DMG taken by the target by <color=#0abec5>&Param3&</color> for &Param4&s.\u000bParam5: &Param5& (EffectValue,EffectTypeFirstSubtype)"
   },
   "Minova > Oath Satellite": {
     "active": true,
+    "isBug": true,
     "text": "When casting &Param1& (Support Skill), the main Trekker gains a shield equal to <color=#0abec5>&Param2&</color> of Minova's Max HP, lasting for &Param3&s."
   },
   "Minova > Optimal Hit Zone": {
     "active": true,
+    "isBug": true,
     "text": "Increases Minova's Skill DMG dealt to targets inflicted with Astral Hex. Each Astral Hex increases the Skill DMG by <color=#ec6d21>&Param1&</color>.\u000bParam2: &Param2& (OnceAdditionalAttribute,AttributeType1)"
   },
   "Minova > Shutout Desire": {
     "active": true,
+    "isBug": true,
     "text": "When the main Trekker deals damage to a target inflicted with Astral Hex, deals an additional <color=#ec6d21>&Param1& of Minova's ATK</color> as Lux Skill DMG. This effect can only be triggered once per second.\u000bHiddenParam1: &HiddenParam1& (HitDamage,Skill,132526001)"
   },
   "Nazuka > Youth: Annihilation": {
     "active": true,
+    "isBug": true,
     "text": "The Flower Petal has a 15% chance to kill a normal target immediately, and its &Param1& is increased by <color=#ec6d21>&Param2&</color>."
   },
   "Mistique > Abominable Fester": {
     "active": true,
+    "isBug": false,
     "text": "When a ##Pumpka Phantom#4007# deals DMG, there is a &Param1&% chance to increase its DMG by <color=#ec6d21>&Param2&</color> and stun the target for 1s.\u000bParam3: &Param3& (OnceAdditionalAttribute,AttributeType1)"
   },
   "Eleanor > Flicker Sequence": {
     "active": true,
+    "isBug": true,
     "text": "Decreases Dodge cooldown by 25%. Increases Eleanor's &Param1& by <color=#ec6d21>&Param2&</color>."
   },
   "Eleanor > Precision Calibration": {
     "active": true,
+    "isBug": true,
     "text": "Increases ##Sentries'#4050# &Param1& by <color=#ec6d21>&Param2&</color>. When there are 3 ##Sentries#4050# on the field, increases the Ventus Vanguard Main Trekker's &Param3& by <color=#ec6d21>&Param4&</color> for 10s."
   },
   "Sparkla > Ticking Aftershock": {
     "active": true,
+    "isBug": false,
     "text": "When Sparkla is in ##Bunny Jaws Mode#4033#, gains Super Armor and increases own &Param2& by <color=#ec6d21>&Param3&</color>.\u000bAfter the shells fired in ##Bunny Jaws Mode#4033# explode, 5 Booby Traps are randomly deployed within the blast radius, each Booby Trap dealing <color=#ec6d21>&Param1& of ATK</color> as Terra Skill DMG. Can trigger ##Terra Mark#1020#.\u000bShells fired by Bunny Roar scatter 10 Booby Traps over a much larger area."
   },
   "Chixia > Flame-Stained Ink": {
     "active": true,
+    "isBug": true,
     "text": "Ink can stack up to <color=#0abec5>4</color> times on targets. When a target with 4 stacks of Ink triggers ##Burn#2027#, deals <color=#0abec5>&Param1& of ATK</color> as AoE Ignis Skill DMG."
   },
   "Chixia > Blazing Rainbow Array": {
     "active": true,
+    "isBug": true,
     "text": "Increases the Attack Range of Purifying Flames (Main Skill). \u000bIncreases Skill DMG by <color=#0abec5>&Param1&</color>. This effect gradually diminishes over 3s."
   },
   "Chixia > Ink Brilliance": {
     "active": true,
+    "isBug": true,
     "text": "Can dodge one more time. \u000bWhen casting Purifying Flames (Main Skill), increases &Param3& by <color=#ec6d21>&Param1&</color> for 3s.\u000bWhile the Main Skill is active, each Crit Hit increases the skill's duration by 1s, up to a total of 3s.\u000bParam2: &Param2& (BuffValue,Time)"
   },
   "Cosette > Nightscar Trace": {
     "active": true,
+    "isBug": false,
     "text": "When any other friendly unit lands a Crit Hit, reduces the Cooldown of Nocturn Hooks (Main Skill) by <color=#0abec5>1</color>s, and leaves claw marks at the target's location, dealing <color=#0abec5>&Param1&</color> of Cosette's ATK as AoE Umbra Skill DMG and inflicting ##Umbra Mark: Gloom#2018#.\u000bThis effect can only be triggered 5 times per Skill cast."
   },
   "Cosette > Nocturn Mark": {
     "active": true,
+    "isBug": true,
     "text": "When Cosette inflicts ##Umbra Mark: Gloom#2018# on the same target for the 3rd time, leaves claw marks, dealing <color=#0abec5>&Param1& of ATK</color> as AoE Umbra Skill DMG, increasing the target's &Param2& by <color=#0abec5>&Param3&</color> for &Param4&s, and inflicting ##Umbra Mark: Gloom#2018#. This effect can only be triggered once per second."
   },
   "Cosette > Dark: Hallucination": {
     "active": true,
+    "isBug": true,
     "text": "When Abyssal Hunter (Support Skill) deals DMG, there is a 30% chance to stun the target for 3s. Also increases all friendly units' &Param1& by <color=#ec6d21>&Param2&</color> for &Param3&s. This effect can only be triggered once every 0.5s."
   },
   "Cosette > Dark: Form Breaker": {
     "active": true,
+    "isBug": true,
     "text": "When Abyssal Hunter (Support Skill) deals DMG, there is a 30% chance to reduce the target's Resilience by <color=#ec6d21>&Param1&</color>. This effect can only be triggered once every 0.5s."
   },
   "Cosette > Phantom Shelter": {
     "active": true,
+    "isBug": true,
     "text": "While Cosette is casting the Support Skill, increases the main Trekker's &Param1& by <color=#ec6d21>&Param2&</color>."
   },
   "Wraith > Ominous Vibe": {
     "active": true,
+    "isBug": false,
     "text": "When Rolling Bungee (Support Skill) deals DMG, there is a 50% chance to fire lasers, dealing <color=#ec6d21>&Param1&</color> of Wraith's ATK as Ventus Skill DMG. Can trigger ##Ventus Mark#1017#."
   },
   "Chitose > Aqueous Phantasm": {
     "active": true,
+    "isBug": true,
     "text": "When the Coiling Serpent hits a target, summons another Coiling Serpent, dealing <color=#fb8037>&Param1&x2</color> of ATK as Aqua Auto Attack DMG. This effect can only be triggered 3 times every 3s. Can trigger ##Aqua Mark#1018#."
   },
   "Chitose > Dance of Elegance": {
     "active": true,
+    "isBug": true,
     "text": "When the Coiling Serpent deals DMG, increases &Param1& by <color=#ec6d21>&Param2&</color> for &Param5&s, stacking up to &Param6& times. Also, increases &Param7& of the last strike of Chitose's of Auto Attacks by <color=#ec6d21>&Param8&</color>, stacking up to 8 times. This bonus can be triggered once per 0.4s and expires after Chitose releases the last strike of her Auto Attacks."
   },
   "Caramel > Rhythm Pulse": {
     "active": true,
+    "isBug": true,
     "text": "##Demonic Boombox#4016# unleashes additional circular sound waves when pulsating, dealing <color=#0abec5>&Param1&</color> of ATK as Umbra Minion DMG. Can trigger ##Umbra Mark: Gloom#2018#.\u000bIncreases Caramel's &Param2& by <color=#0abec5>&Param3&</color>."
   },
   "Caramel > Fallen Duet": {
     "active": true,
+    "isBug": true,
     "text": "When casting Melodic Seraphim (Ultimate), ##Demonic Boomboxes#4016# plays at the same time, dealing <color=#ec6d21>&Param1& x13</color> of ATK as Umbra Minion DMG in a large area."
   },
   "Gerie > Samsara's Judgment": {
     "active": true,
+    "isBug": true,
     "text": "When casting Divine Retribution of Evil (Ultimate), increases Gerie's DMG to nearby targets by <color=#ec6d21>&Param2&</color> for &Param3&s. Also inflicts ##Fear#4501# on normal targets for 2s.\u000bParam1: &Param1& (OnceAdditionalAttribute,AttributeType1)"
   },
   "Laru > Arc Chain Laser": {
     "active": true,
+    "isBug": true,
     "text": "The laser inflicts Shock on targets for 10s. When dealing damage to Shocked targets, deals an additional <color=#0abec5>&Param2& of ATK</color> as Lux Skill DMG. With the 20th hit, deals <color=#0abec5>&Param3& of ATK</color> as AoE Lux Skill DMG and removes Shock.\u000bParam1: &Param1& (Skill,Title)\u000bHiddenParam1: &HiddenParam1& (HitDamage,Skill,150310202)"
   },
   "Laru > Piercing Sting": {
     "active": true,
+    "isBug": true,
     "text": "Increases Laru's Skill DMG dealt to targets by <color=#ec6d21>&Param2&</color> for &Param3&s, stacking up to &Param4& times.\u000bParam1: &Param1& (Skill,Title)"
   },
   "Laru > Electric Chain": {
     "active": true,
+    "isBug": true,
     "text": "When &Param1& (Main Skill) triggers a ##Lux Mark: Radiance#2016#, summons Chain Lightning to attack up to 4 nearby targets, dealing <color=#ec6d21>&Param2& of ATK</color> as Lux Skill DMG. This effect can only be triggered 3 times per second."
   },
   "Laru > Lancefall: Electro Bind": {
     "active": true,
+    "isBug": true,
     "text": "When &Param1& hits an elite or higher-tier target, increases the Ultimate DMG dealt by the Ultimate by <color=#ec6d21>&Param2&</color>. Also grants Laru &Param3& Energy.\u000bParam4: &Param4& (ScriptParameterValue,CommonData)"
   },
   "Laru > Lancefall: Thunder Surge": {
     "active": true,
+    "isBug": true,
     "text": "Each time &Param1& (Ultimate) hits a different target, increases ATK by <color=#ec6d21>&Param2&</color> for &Param3&s, up to &Param4& stacks."
   },
   "Shia > Kick the Wave": {
     "active": true,
+    "isBug": true,
     "text": "When Shia deals DMG with surfing, increases the surfing Skill DMG taken by the target by <color=#ec6d21>&Param1&</color> for &Param2&s, stacking up to &Param3& times.\u000bParam10: &Param10& (Skill,Title)"
   },
   "Nazuna > Clean Sweep": {
     "active": true,
+    "isBug": false,
     "text": "When Nazuna performs an Auto Attack, there is a 20% chance to throw a golden egg, dealing <color=#ec6d21>&Param1& of ATK</color> as AoE Terra Auto Attack DMG and inflicting ##Terra Mark: Earth Vein#2029#."
   },
   "Suntide Willow > Skill: Luminous Leaper": {
     "active": true,
+    "isBug": false,
     "text": "When tapping the Main Skill button, different effects occur based on the current ##Decibels#4038#.\u000b<color=#0abec5>Current Decibels below 100:</color>\u000bSwitches back and forth between Bubble Machine and Megaphone modes.\u000b<color=#0abec5>Current Decibels at 100:</color>\u000bConsumes all Decibels at once and launches a Bubble Frog: every bounce creates an impact dealing <color=#fb8037>&Param1&</color> of ATK as AoE Aqua Skill DMG and inflicting ##Aqua Mark: Torrent#2008#, bouncing once every 3s. When Bubble Frog deals DMG, increases the squad's &Param2& by <color=#fb8037>&Param3&</color> for &Param4&s, stacking up to &Param5& times."
   },
   "Suntide Willow > Foam Echo": {
     "active": true,
+    "isBug": true,
     "text": "When ##Echoing Soundwave#4047# deal DMG, increases own and non-Aqua Squadmates' &Param1& by <color=#ec6d21>&Param2&</color> for &Param3&s, stacking up to &Param4& times."
   },
   "Firstlight Noya > Dawnflare": {
     "active": true,
+    "isBug": false,
     "text": "Firing a total of <color=#0abec5>&Param1&</color> Glows grants Radiance Flurry (Special Main Skill): swings the longsword to unleash a massive blade light that deals <color=#0abec5>&Param2& x6</color> of Max HP as Lux Skill DMG and can trigger ##Lux Mark#1015#.\u000bLongsword sprint attacks during Auto Attacks now fire <color=#0abec5>3</color> Glows, each dealing <color=#0abec5>&Param3&</color> of Max HP as Lux Skill DMG."
+  },
+  "Snowish Nazuna > Symphony of Bells": {
+    "active": true,
+    "isBug": false,
+    "text": "the main skill energy cap changes from 38.79 to 46"
   },
   "Soaring Blue > Horn of Departure": {
     "active": true,
+    "isBug": true,
     "text": "If a target is inflicted with Bright Tide, each stack increases the Skill DMG dealt by Aqua Trekkers to the target by <color=#ec6d21>{1}</color>."
   },
   "New Star Prelude > Starlit Winds": {
     "active": true,
+    "isBug": true,
     "text": "When the Ventus Main Trekker gains a shield, increases all friendly units' Ventus DMG by <color=#ec6d21>{1}</color> for {2}s."
   },
   "Fireworks > Fireworks": {
     "active": true,
+    "isBug": true,
     "text": "The Main Ignis Trekker gains {1} stacks of Explosive Flame after casting a skill. Each stack increases Auto Attack DMG by <color=#ec6d21>{2}</color>, stacking up to {3} times. Each ammo used by the Main Ignis Trekker grants one additional stack.\u000bWhen Explosive Flame is at max stacks, the Main Ignis Trekker's Auto Attack DMG inflicts the following on the target: increases Ignis Auto Attack DMG taken by <color=#ec6d21>{4}</color> for {5}s. All Explosive Flame stacks are removed after {6}s."
   },
   "United by Fate > Moment of Unity": {
     "active": true,
+    "isBug": true,
     "text": "Increases the Auto Attack DMG and Skill DMG of Aqua Trekkers in the squad by <color=#ec6d21>{1}</color>.\u000bFor every {2} targets killed, increases this effect by an additional {3}, stacking up to {4} times."
   },
   "Colors Pierce the Grey > Street Spirit": {
     "active": true,
+    "isBug": true,
     "text": "Increases Terra Trekkers' Terra DMG dealt to targets with Terra VUL by <color=#ec6d21>{1}</color>.\u000bReduces the DMG taken by the main Terra Trekker by {2}."
   },
   "Sword Against Stream > Splashing Moves": {
     "active": true,
+    "isBug": true,
     "text": "After the Main Trekker deals DMG {1} times in total, increases Aqua squadmates' ATK by <color=#ec6d21>{2}</color> for {3}s. This effect can only be triggered once every {4}s."
   },
   "Daylight Garden > Swaying Petals": {
     "active": true,
+    "isBug": true,
     "text": "After the main Ventus Trekker deals DMG to the same target {1} times, increases the Ventus DMG the target takes by <color=#ec6d21>{2}</color> for {3}s. This effect can only be triggered once every {4}s for the same target."
   },
   "Phantom of the Banquet > Umbral Harmony": {
     "active": true,
+    "isBug": true,
     "text": "Increases Umbra Versatile Trekkers' Ultimate DMG by <color=#ec6d21>{1}</color>.\u000bBlossom Glow gains an additional effect: Each stack increases own Skill DMG and Ultimate DMG by <color=#ec6d21>{2}</color>."
   },
   "Touch of Miracle > Touch of Miracle": {
     "active": true,
+    "isBug": true,
     "text": "When a Terra Vanguard Trekker casts a skill, they gain Assembly for {1}s, stacking up to 2 times.\u000bWhen a Terra Vanguard Trekker has 1 stack of Assembly, increases their Skill DMG by <color=#ec6d21>{2}</color>.\u000bWhen a Terra Vanguard Trekker has 2 stacks of Assembly, increases their ATK by <color=#ec6d21>{3}</color>."
   },
   "Little Paradise > Symphony Box": {
     "active": true,
+    "isBug": true,
     "text": "Loaded can stack up to 3 times.\u000bWhen a Terra Vanguard Trekker has 3 stacks of Loaded, increases own ATK by <color=#ec6d21>{1}</color>"
   },
   "Eternal Brilliance > Light of Humanity": {
     "active": true,
+    "isBug": true,
     "text": "When a Lux Support Trekker casts a skill, grants the Main Trekker 1 stack of Eternity.\u000bEternity can stack up to 20 times. When Eternity is at max stacks, increases own Lux DMG dealt by <color=#ec6d21>{1}</color>."
   }
 }

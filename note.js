@@ -172,6 +172,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `the counter is incremented before the check (curCrit++ then curCrit > ${required}), so it triggers on the ${required + 1}th crit while the text says ${textCrits}`,
             };
@@ -198,6 +199,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `buff ${buffId} lasts ${buff.duration}s while the text says ${textSeconds}s, and the ${windowSeconds}s window only gates the skill cooldown cut`,
             };
@@ -212,6 +214,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: CHARACTER['107'].ultimate.desc,
                 detail: `${sphere.damageType}; tags: ${(sphere.damageTag || []).join(', ') || 'none'}`,
             };
@@ -234,6 +237,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `the buff rolls on hits tagged ${mainTag}; the ultimate sphere ${sphere ? 'has' : 'lacks'} that tag`,
             };
@@ -253,6 +257,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `spheres are tracked per enemy id (${onePerEnemy}) with no count cap (${noCap}); text caps them at ${textCap}`,
             };
@@ -271,6 +276,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: spiral.desc,
                 detail: `hit ${spiralHit.hitDamageId} vs ${flawHit.hitDamageId}; buff ${spiralBuff} vs ${flawBuff}`,
             };
@@ -288,6 +294,7 @@ const checks = [
 
             return {
                 active,
+                isBug: false,
                 text: potential.desc,
                 detail: `the mark trigger is gated by spv 10727012 = ${cooldown}s, and the text has no cooldown`,
             };
@@ -306,6 +313,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: flaw.desc,
                 detail: `hit ${flawHit.hitDamageId} vs ${spiralHit.hitDamageId}; buff ${flawBuff} vs ${spiralBuff}`,
             };
@@ -324,6 +332,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `the crater hits every ${area.hitInterval}s for ${area.hits} hits over ${area.duration}s, and the text says every ${interval}s for ${duration}s`,
             };
@@ -344,6 +353,7 @@ const checks = [
 
             return {
                 active,
+                isBug: false,
                 text: potential.desc,
                 detail: `the ignis mark from ultimate dmg is gated by ${cooldown}s since the last infliction (${gated}), and the text has no cooldown`,
             };
@@ -368,6 +378,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `the boosted chance uses de_All (whole squad Umbra) or the target's Dark Burn tag (${darkBurnMatches}) = ${usesSquad}; chances 11005011/11005012 = ${chances.join(' / ')}; text says ${potential.params[1]} -> ${potential.params[2]} only vs Umbra Burn = ${textBurn}`,
             };
@@ -394,6 +405,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `the ${cooldown}s gate is set once when the greatarrow is born and cleared when it finishes (${gatePerBullet}), there is no per-hit cooldown (${gatePerHit}), both extra aoe dmg hits are behind the same gate (${bothHits}), and the greatarrow pierces (${pierces})`,
             };
@@ -416,6 +428,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `the ${levels[0].Value1 / 100}% auto attack dmg bonus is applied to every hit tagged Normal (${onNormal}), and the school bag melee hit 111100005 also has that tag (${meleeHasNormal})`,
             };
@@ -437,6 +450,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `the chill to frozen branch has no 12s CheckCd (${noGate}), so every conversion cuts the main skill cooldown by ${cooldown}s and refreshes the ${buff}s buff`,
             };
@@ -458,6 +472,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `the cooldown resolves through ScriptParameter 11151101 at perk level, so it goes ${cooldowns.join('s, ')}s over levels 1-${levelCount}, while text Param3 is fixed at the level 1 value of ${potential.params[2]}s`,
             };
@@ -479,6 +494,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `the skill dmg bonus only checks hits tagged ${triggerTag} (${crc32(triggerTag)}), and ${tagged.length}/${hits.length} glacier array hits have that tag`,
             };
@@ -503,6 +519,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `kills are counted on any hit while the pot is active (${countsAnyKill}) with no ultimate area check (${noAreaCheck}), and the counter is only reset when the ultimate area finishes (${resetOnFinish}), up to ${cap} stacks`,
             };
@@ -524,6 +541,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `the perk adds once attribute 11252601 on every hit with no HeavyWBlade tag check (${noTagCheck}), while the next major sword aura pot checks daFenrHitTag (${siblingChecksTag})`,
             };
@@ -547,6 +565,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `cd_27 is ${cd}s and hitCount_27 is ${hits}, so the per-target counter is reset on every hit and always compared at 0, meaning the movement spd buff (${isSlow}) is never added`,
             };
@@ -566,6 +585,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `the talent block checks triggerActor.Id == _actor.Id (${talentChecksTrigger}) but the perk block just adds buff_31 (${addsBuff}), so any actor's WindMark1 trigger grants the atk buff`,
             };
@@ -581,7 +601,7 @@ const checks = [
                 .map((levels, index) => `P${index + 2}: L8 ${levels[7]}% -> L9 ${levels[8]}%`)
                 .join('; ');
 
-            return { active, text: potential.desc, detail };
+            return { active, isBug: true, text: potential.desc, detail };
         },
     },
     {
@@ -596,6 +616,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `the bonus is applied on the next shot after cd_24 = ${interval}s, while the text says every ${textInterval}s`,
             };
@@ -614,6 +635,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `dicOnce_42 maps the hp bracket above 90% to ${topBracket}, so nothing is added there, while brackets 1-9 give ${brackets.join('%/')}% and text Param1 is ${potential.params[0]}`,
             };
@@ -634,6 +656,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `the skill crit dmg buff 11406012 is added on every hold event = ${addsBuff}; the explosive bomb is the only part that needs the spark buff 11406011 = ${bombNeedsSpark}; buff lasts ${duration}s (text Param4 ${potential.params[3]}s)`,
             };
@@ -656,6 +679,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `buff 11431011 lasts ${duration}s (text Param3 ${potential.params[2]}s) and is added only on the energy change event at full energy = ${addsAtFull}, but removed at the end of every support skill cast = ${removesOnSkillCast}`,
             };
@@ -679,6 +703,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `only the first 115_Main_Laser hit per monster grants a stack = ${perMonster}; the set is cleared only on slot B cast = ${clearsOnMain}; buff 11510011 stacks up to ${stacks} (text Param3 ${textStacks})`,
             };
@@ -713,6 +738,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `glow stacks (11525013) give attr ${glowAttr} = ${glowBonus}% per stack; halo stacks (11525015) give attr ${haloAttr} = ${haloBonus}% per stack; text says glow gives ${textGlow} and halo gives ${textHalo}`,
             };
@@ -734,6 +760,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `the resilience break efficiency bonus only checks hits tagged ${triggerTag} (${crc32(triggerTag)}), and ${tagged.length}/${hits.length} auto attack hits have that tag`,
             };
@@ -754,6 +781,7 @@ const checks = [
 
             return {
                 active,
+                isBug: false,
                 text: potential.desc,
                 detail: `the buff is only re-applied when 11611011 = ${cooldown}s have passed since the last trigger, and the text has no cooldown`,
             };
@@ -769,6 +797,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `the seed orb buff lasts ${base}s normally and ${upgraded}s with the pot, a ${(upgraded / base - 1) * 100}% increase, and the text says 50%`,
             };
@@ -789,6 +818,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `buff 11625011 is only removed when the next support skill starts (${clearsOnCast}) and not when the skill ends (${clearsOnEnd}); it lasts ${duration}s after the last stack`,
             };
@@ -809,6 +839,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `the extra seed picks a random entity within ${radius}m (${picksRandom}) instead of the nearest one (${searchesRange})`,
             };
@@ -835,6 +866,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `buff 11701011 applies effect value 11701011 = ${value.EffectTypeParam1}s with slot group ${value.EffectTypeFirstSubtype}, which amends the dodge, skill and ultimate cooldowns = ${allSlots}; the text only names the main skill`,
             };
@@ -856,6 +888,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `the multiplier is ${perStack}% x ((mainSkill_index - 1) % ${cycle} + 1), so it cycles 1..${cycle} stacks = up to ${perStack * cycle}% per shot, and nothing clears it at ${textStacks} stacks; the text caps it at ${textStacks}`,
             };
@@ -872,6 +905,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `buff 11723011 (the stun) lasts ${seconds}s, and the text says ${textSeconds}s`,
             };
@@ -891,6 +925,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `_hitTag_1_hitCount is incremented once per 118_Sup_HengZhan_Hit_1 damage event = ${countsPerHit}, but the second sweep is only started when the count is exactly 1 = ${needsExactlyOne}`,
             };
@@ -912,6 +947,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `aoe needs ${count} ${hitTag} hits on one target; text says ${textCount}; auto attack hits with the tag = ${taggedHits.length}/${hits.length}`,
             };
@@ -934,6 +970,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `buff ${buff} added only in OnCrit = ${addedOnCrit}; added on normal hit paths = ${addedOnHit}; text says any dmg = ${saysAnyDamage}`,
             };
@@ -956,6 +993,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `the stack needs a windHitTag hit on a target that already has a ventus mark = ${checksTagAndMark}; wired to the real mark trigger event = ${usesTriggerEvent}; buff stacks up to ${stacks} (text Param3 ${potential.params[2]})`,
             };
@@ -975,6 +1013,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `any AE mark event adds 11951211; checks the triggering actor = ${checksActor}; buff stacks up to ${stacks} (text Param4 ${potential.params[3]})`,
             };
@@ -995,6 +1034,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `buff 11952411 stacks up to ${buff.LaminatedNum}; text says ${textStacks}; detonation adds ${detonation.Value1 / 100}% skill dmg per stack = ${scaledByStacks}`,
             };
@@ -1010,6 +1050,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `L1 ${levels[0].Value1} type ${levels[0].ParameterType1}; L6 ${level6.Value1} type ${level6.ParameterType1}`,
             };
@@ -1036,6 +1077,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: talent.desc,
                 detail: `talent buff 11996211 added in the main TriggerWindMark = ${addsInMain}; the clone TriggerWindMark dispatches the mark event as nanoha = ${cloneTriggersMark} but adds the buff = ${cloneTrigger.includes('AddBuff')}; ult hits tagged WindTag1Boom = ${ultHits.length}`,
             };
@@ -1054,6 +1096,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `the extra bullet roll is ${roll}% while the text says ${textChance}%`,
             };
@@ -1078,6 +1121,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `wind's breath needs a hit tagged ${nrmTag}, which ${normalHits.length}/${normalHits.length} auto attacks have and ${otherTagged}/${otherHits.length} skill and ultimate hits lack; hidden cooldown ${cooldown}s`,
             };
@@ -1098,6 +1142,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `buff ${buff} (subtype ${value.EffectTypeFirstSubtype}, ${value.EffectTypeParam1}, ${BUFFVALUE[buff].Time / 10000}s) is only added to assists whose support skill is ready at summon; squad wide add = ${squadWide}`,
             };
@@ -1116,6 +1161,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `the skill dmg buff is applied with AddBufftoGroup, which loops every squad actor including ann = ${buffsGroup}; a self only add = ${buffsSelf}`,
             };
@@ -1131,6 +1177,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `L1 subtype ${levels[0].EffectTypeFirstSubtype}; L2 subtype ${levels[1].EffectTypeFirstSubtype}; L9 subtype ${levels[8].EffectTypeFirstSubtype}`,
             };
@@ -1151,6 +1198,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `ult bonus ${ultBonus.Value1 / 100}% (attr ${ultBonus.AttributeType1}) is applied with count = buff stacks (max ${stacks}); buff added per main skill cast = ${addedPerCast}, removed on ult end = ${removedOnUlt}`,
             };
@@ -1167,6 +1215,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `cooldown uses 12513012 = ${used}s; text Param2 uses 12513011 = ${shown}s`,
             };
@@ -1191,6 +1240,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `${extraHit}; Ultimate ${ultraHasTag ? 'has' : 'lacks'} ${triggerTag}, and the extra hit is gated by triggerCD_P24 = ${cooldown}s (${gated})`,
             };
@@ -1211,6 +1261,7 @@ const checks = [
 
             return {
                 active,
+                isBug: false,
                 text: potential.desc,
                 detail: `the atk buff is gated by triggerCD_P28 = ${cooldown}s since the last trigger (${gated}), and the text has no cooldown`,
             };
@@ -1231,6 +1282,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `the crit branch spawns the scorched butterfly for the main trekker = ${countsMainCrit} and for flora's own crits = ${countsSelfCrit}`,
             };
@@ -1252,6 +1304,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `elite and boss targets get buff 12750612 (${higher}), everyone else gets 12750611 (${base}), and nothing checks broken resilience = ${!checksBroken}`,
             };
@@ -1272,6 +1325,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `support skill cd is reduced when she is attacked = ${reducesOnHurt} and when the main trekker deals damage = ${reducesOnHit}; the damage branch needs the surging shield = ${shieldOnHit}`,
             };
@@ -1292,6 +1346,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `the geyser branch plays areaEffect_30 = ${playsGeyser}, with no aqua element check on the main trekker = ${!checksAqua}, and a hidden ${cdSeconds}s cooldown = ${hasCd}`,
             };
@@ -1311,6 +1366,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `orbs fire when TriggerPerk_P1 is set = ${firesOnShoot}; flag set in the main skill's OnSkillDisable = ${setOnSkillEnd}; text says Agile ends = ${saysAgileEnd}`,
             };
@@ -1326,6 +1382,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `trigger condition "${condition}" only checks frozen; text says Frozen and Chill = ${saysChill}`,
             };
@@ -1344,6 +1401,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: CHARACTER['132'].skill.desc,
                 detail: `hold cap ${cap}s vs text ${total}s at ${interval}s intervals (${hits} hits)`,
             };
@@ -1362,6 +1420,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `buff 13206011 added once per AA sequence and removed on skill finish = ${active}`,
             };
@@ -1379,6 +1438,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `DMG multiplier 13203011 added only on 132_P3 hits; stage 1 action tag changes to 132_Main_Skill_S1_P03 = ${active}`,
             };
@@ -1397,6 +1457,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `Oath Satellite shield also added on 132_Item_P24 meteor pickup = ${active}`,
             };
@@ -1414,6 +1475,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `Optimal Hit Zone adds +1 hex from _inTriggerSet while astral hex dmg is active = ${countsTriggerSet}`,
             };
@@ -1432,6 +1494,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `extra hit deals ${hitLevels[0]}% to ${hitLevels.at(-1)}% of ATK (HiddenParam1 132526001) vs ${textLevels[0]}% to ${textLevels.at(-1)}% shown (Param1 SPV 13226001)`,
             };
@@ -1447,6 +1510,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `petal execute chance is ${chance}% in the code vs ${textChance}% in the text`,
             };
@@ -1465,6 +1529,7 @@ const checks = [
 
             return {
                 active,
+                isBug: false,
                 text: potential.desc,
                 detail: `the phantom's dmg buff and stun are gated by CheckCd(513508, ${cooldown}s), and the text has no cooldown`,
             };
@@ -1480,6 +1545,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `13712011 = ${percent}, so ActionKey.A resume time is set to ${100 - percent}% (${percent}% less cooldown), text says 25%`,
             };
@@ -1500,6 +1566,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `13730002 (ventus normal dmg) is only added on hits whose skillSlotType is NORMAL, while wraith's whirlwind hit ${whirlwind.hitDamageId} is skill slot ${hit.SkillSlotType} with damageType ${hit.DamageType} (normal), so the buff is skipped`,
             };
@@ -1519,6 +1586,7 @@ const checks = [
 
             return {
                 active,
+                isBug: false,
                 text: potential.desc,
                 detail: `the booby trap drop is gated by 14009011 = ${cooldown}s since the last trigger, and the text has no cooldown`,
             };
@@ -1541,6 +1609,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `burn on a 4-ink target adds buff 14103012 (+${effect.EffectTypeParam1 * 100}% attack speed, ${BUFFVALUE['14103012'].Time / 10000}s) = ${addsAtkSpeed}; text mentions attack speed = ${mentioned}`,
             };
@@ -1558,6 +1627,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `14104011 adds ${perStack.Value1 / 100}% per stack, max ${maxStacks} stacks = ${perStack.Value1 * maxStacks / 100}%, text advertises ${advertised.Value1 / 100}%`,
             };
@@ -1588,6 +1658,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `crits add ${addSeconds}s to the ${buffSeconds}s 14113011 attack buff timer, up to ${maxTriggers} times, while the skill loop time stays ${loopSeconds}s (+${p1Seconds}s with Sleepless Flame) and never reads 14113011`,
             };
@@ -1605,6 +1676,7 @@ const checks = [
 
             return {
                 active,
+                isBug: false,
                 text: potential.desc,
                 detail: `the claw marks are gated by CheckCd(514202, ${cooldown}s) = ${gated}, and the text only says 5 times per cast`,
             };
@@ -1627,6 +1699,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `the 3rd-mark counter is one field shared by every target = ${sharedCounter} (per-target storage = ${perTarget}); text counts the 3rd mark on the same target = ${sameTarget}; the internal cooldown is ${cdSeconds}s while the text says once per second = ${oncePerSecond}`,
             };
@@ -1646,6 +1719,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `the 30% roll uses 14228011 on every support-skill hit = ${rolls}; there is no CheckCd(514228) = ${!cooldown}; text limits it to once every 0.5s = ${text}`,
             };
@@ -1666,6 +1740,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `the toughness reduction uses the level-scaled 14229002 percentage = ${reduces}; the internal cooldown is ${cdSeconds}s while the text says 0.5s = ${text}`,
             };
@@ -1685,6 +1760,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `buff 14232011 is added on the support skill cast = ${onSupportSkill} and also on the ultimate cast = ${onUltimate}; text only names the support skill = ${text}`,
             };
@@ -1704,6 +1780,7 @@ const checks = [
 
             return {
                 active,
+                isBug: false,
                 text: potential.desc,
                 detail: `the laser proc is gated by 14325012 = ${cooldown}s since the last trigger, and the text has no cooldown`,
             };
@@ -1720,6 +1797,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `Mirror Image hit ${mirrorHit.hitDamageId} ${hasTag ? 'has' : 'lacks'} 144_SnakeAtk_07; Aqueous Phantasm checks it = ${checksTag}`,
             };
@@ -1737,6 +1815,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `Dance of Elegance checks 144_Atk6_Shadow and adds 14406001 = ${active}`,
             };
@@ -1758,6 +1837,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `the extra waves use hit ${waveHit} with ${tags.length} damage tags, while the gloom trigger only fires on hits tagged ${triggerTag} (${crc32(triggerTag)})`,
             };
@@ -1779,6 +1859,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `the performance ae ticks ${performance.hits} times at ${performance.hitInterval}s intervals over ${performance.duration}s and the second ${extra.hits}-hit ae only needs isInLink (${linkedGate}), while the text says x${textHits}`,
             };
@@ -1795,6 +1876,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `mark hit ${mark.hitDamageId} ${hasTag ? 'has' : 'lacks'} ${triggerTag}; damage tags: ${(mark.damageTag || []).join(', ') || 'none'}`,
             };
@@ -1825,6 +1907,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `removing shock 15002011 (expiry included) and the target dying both call TryTriggerElectricityExplosion_P2, so the explosion is not limited to the ${textHits}th hit; below 20 stacks it uses hiddenparam1 (150310202) instead of 150310203 (${bigPct.join('/')}%)`,
             };
@@ -1853,6 +1936,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `the buff 15007011 is added by any hit tagged ${triggerTag} (${addsOnTag}), and ${otherHits.length} of the ${tagged.length} tagged hits come from other skills, so it is not limited to ${potential.params[0]}`,
             };
@@ -1892,6 +1976,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `chain hit ${chainHit} needs the ${triggerTag} tag (${requiresTag}), but Main Skill mark triggers ${mainHits.map(hit => hit.hitDamageId).join('/')} lack it, and the first hit lands ${firstDelay}s after the trigger with links every ${linkInterval}s and 3 procs per 1s reset from the first proc (${cap} ${resetsAfter})`,
             };
@@ -1925,6 +2010,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `the energy gain is gated by 15042012 = ${cooldown}s since the last grant (${gated}), and only hits tagged ${triggerTag} trigger it, which excludes the light realm lance ${lance} (${onlyUltimate})`,
             };
@@ -1945,6 +2031,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `buff 15043011 is added on every ultimate hit with no different-target tracking (${!tracksTargets}), and lance hit ${lance} ticks ${ticks} times`,
             };
@@ -1963,6 +2050,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `buff 15529011 is added to the attacker and OA 15529011 subtype = ${once.AttributeType1} (57 = Skill DMG), text says the target takes more surfing skill dmg`,
             };
@@ -1983,6 +2071,7 @@ const checks = [
 
             return {
                 active,
+                isBug: false,
                 text: potential.desc,
                 detail: `the 15608012 = ${cooldown}s gate wraps the 20% roll and _lastTriggerTime_P8 is stamped only on a throw (${stampsOnThrow}), so auto attacks inside the window never roll and the text has no cooldown`,
             };
@@ -2009,6 +2098,7 @@ const checks = [
 
             return {
                 active,
+                isBug: false,
                 text: CHARACTER['160'].skill.desc,
                 detail: `buff ${buffId} is gated by triggerCD_AddBuff_Summoned = ${cooldown}s, so one aoe impact can only add one stack per second`,
             };
@@ -2026,6 +2116,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: potential.desc,
                 detail: `new Bubble Frog removes 16008011 from Willow when 516008 is active = ${removesBuff}`,
             };
@@ -2053,8 +2144,28 @@ const checks = [
 
             return {
                 active,
+                isBug: false,
                 text: potential.desc,
                 detail: `the special main skill is rebound only after 16202011 = ${cooldown}s since the last cast, and an unused one is taken away after 16231002.UseTimeHint = ${useWindow}s with 16202011 removed and 16231000 rebound (${expires}), and the text has no cooldown or duration`,
+            };
+        },
+    },
+    {
+        heading: 'Snowish Nazuna > Symphony of Bells',
+        check() {
+            const namespace = extractMethod(getHotfix(), 'namespace AIScript.Character._16601');
+            const main = extractMethod(namespace, 'public class ParallelScript_MainControl : ParallelScript');
+            const energyParam = +main.match(/param_1_maxEnergy = (\d+)/)[1];
+            const baseCap = SKILL[16631000].GetEnergyLimit / 10000;
+            const cap = +SCRIPTPARAMETERVALUE[energyParam].CommonData / 10000;
+            const usesOverride = main.includes('ChangeSkillGetEnergyLimit(currentBindSkillId, CommonUtils.GetScriptValue(_actor, param_1_maxEnergy))');
+            const active = usesOverride && cap !== baseCap;
+
+            return {
+                active,
+                isBug: false,
+                text: 'the main skill energy cap changes from 38.79 to 46',
+                detail: `symphony of bells changes the main skill energy limit from ${baseCap} to ${cap} via ${energyParam} and ChangeSkillGetEnergyLimit`,
             };
         },
     },
@@ -2070,6 +2181,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: skill.desc,
                 detail: `OnBeforeHit checks the damage source element = ${aquaSource}`,
             };
@@ -2087,6 +2199,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: skill.desc,
                 detail: `effect 4009101 trigger target = ${effect.TriggerTarget} (6 = main), trigger condition 2 = ${effect.TriggerCondition2 ?? 'none'} (41 = self is main)`,
             };
@@ -2103,6 +2216,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: skill.desc,
                 detail: `buff 4017021 effectType = ${value.EffectType}, subtype = ${value.EffectTypeFirstSubtype} (generic auto dmg taken)`,
             };
@@ -2124,6 +2238,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: skill.desc,
                 detail: `OnReceiveDamage resets buff_s3_extra to 1 stack = ${resets}; buff 4021240 max stacks = ${maxStacks}`,
             };
@@ -2137,6 +2252,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: skill.desc,
                 detail: skill.effectType.join(', '),
             };
@@ -2159,6 +2275,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: skill.desc,
                 detail: `OnMainPlayerActorDamaged has cooldown = ${hasCooldown}; buff 4026101 duration = ${duration}s; text says once every 15s`,
             };
@@ -2179,6 +2296,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: skill.desc,
                 detail: `OnPlayerActorDamaged checks main ventus = ${checksMain}; text says only the main ventus trekker's damage counts`,
             };
@@ -2197,6 +2315,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: skill.desc,
                 detail: `stage 4 buff 4050124 effects: ${buff.Effects.join(', ')}; 4051044 exists = ${!missing}; correct 4050144 = ${correct ? correct.EffectTypeParam1 : 'missing'}`,
             };
@@ -2221,6 +2340,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: skill.desc,
                 detail: `atk buff 4052021 added at 2 stacks = ${addsAtkBuff}; permanent = ${permanent}; removed when Assembly drops = ${removesAtkBuff}`,
             };
@@ -2245,6 +2365,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: skill.desc,
                 detail: `atk buff 4054201 added at 3 stacks = ${addsAtkBuff}; permanent = ${permanent}; removed when Loaded drops = ${removesAtkBuff}`,
             };
@@ -2269,6 +2390,7 @@ const checks = [
 
             return {
                 active,
+                isBug: true,
                 text: skill.desc,
                 detail: `max-stack buff 4067201 added = ${addsMaxBuff}; permanent = ${permanent}; removed when Eternity drops = ${removesMaxBuff}`,
             };
@@ -2346,6 +2468,7 @@ async function main() {
         const was = previousNote?.active;
         const previousText = previousNote?.text;
         const active = current.active;
+        const isBug = current.isBug;
         const text = current.text;
         const textChanged = previousText !== undefined && text !== undefined && previousText !== text;
 
@@ -2365,7 +2488,7 @@ async function main() {
             });
         }
 
-        notes[check.heading] = { active, text };
+        notes[check.heading] = { active, isBug, text };
 
         const status = active ? 'ACTIVE' : 'INACTIVE';
         console.log(`${status.padEnd(8)} ${check.heading} - ${current.detail}`);
