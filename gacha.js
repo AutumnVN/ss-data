@@ -14,12 +14,16 @@ const gacha = {};
 for (const id in GACHA) {
     if (+id < 10000) continue;
 
+    const historyRateUp5Star = GACHA[id].AHistoryUpTypePKg
+        ? getGachaPkg(GACHA[id].AHistoryUpTypePKg).map((item) => ({ ...item, history: true }))
+        : [];
+
     gacha[id] = {
         id: +id,
         type: GACHA[id].StorageId === 1 ? 'character' : 'disc',
         name: LANG_GACHA[GACHA[id].Name],
         icon: GACHA[id].Icon.split('/').pop(),
-        rateUp5Star: getGachaPkg(GACHA[id].ATypeUpPkg),
+        rateUp5Star: [...getGachaPkg(GACHA[id].ATypeUpPkg), ...historyRateUp5Star],
         rateUp4Star: getGachaPkg(GACHA[id].BTypeUpPkg),
         startTime: GACHA[id].StartTime,
         endTime: GACHA[id].EndTime,
