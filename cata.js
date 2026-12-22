@@ -75,14 +75,7 @@ function getMonster(monsterId, monsterLv, boss, overrideWeakTo) {
     const monster = MONSTER[monsterId];
     const monsterManual = MONSTERMANUAL[MONSTERSKIN[monster.FAId].MonsterManual];
     const monsterValueTemplateAdjust = MONSTERVALUETEMPLETEADJUST[monster.Templete];
-    let monsterValueTemplate;
-
-    for (let stage = 1; stage < 7; stage++) {
-        monsterValueTemplate = MONSTERVALUETEMPLETE[monsterValueTemplateAdjust.TemplateId * 1000 + monsterLv * 10 + stage];
-        if (monsterValueTemplate) {
-            break;
-        }
-    }
+    const monsterValueTemplate = getMonsterValueTemplate(monsterValueTemplateAdjust.TemplateId, monsterLv);
 
     return {
         name: LANG_MONSTERMANUAL[monsterManual.Name],
@@ -113,4 +106,26 @@ function getMonster(monsterId, monsterLv, boss, overrideWeakTo) {
             'Umbra RES': monsterValueTemplateAdjust.DERFix,
         },
     };
+}
+
+function getMonsterValueTemplate(templateId, monsterLv) {
+    for (let stage = 1; stage < 7; stage++) {
+        const template = MONSTERVALUETEMPLETE[templateId * 1000 + monsterLv * 10 + stage];
+        if (template) {
+            return template;
+        }
+    }
+
+    let closest;
+    for (const template of Object.values(MONSTERVALUETEMPLETE)) {
+        if (template.TemplateId === templateId && template.Lv <= monsterLv && (!closest || template.Lv > closest.Lv)) {
+            closest = template;
+        }
+    }
+
+    if (!closest) {
+        throw new Error(`MonsterValueTemplete missing for template ${templateId} at level ${monsterLv}`);
+    }
+
+    return closest;
 }
