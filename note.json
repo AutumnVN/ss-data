@@ -40,7 +40,7 @@
     "text": "Sweeping Blast (Ultimate) can inflict ##Ignis Mark: Sacred Flame#2013#. \u000bAlso increases Kasimira's &Param3& by <color=#ec6d21>&Param2&</color>.\u000bParam1: &Param1& (ScriptParameter,CommonData)"
   },
   "Firenze > High Risk": {
-    "active": true,
+    "active": false,
     "text": "When Firenze deals Skill DMG, there is a &Param2& chance to deal an additional <color=#ec6d21>&Param1&</color> of ATK as Umbra Skill DMG. The chance is increased to &Param3& if the target is inflicted with ##Umbra Burn#2028#. This effect can only be triggered &Param4& times every second."
   },
   "Iris > Vector: Shatter": {
