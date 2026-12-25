@@ -14,6 +14,7 @@ const SCOREBOSSGETCONTROL = require('./EN/bin/ScoreBossGetControl.json');
 const TRAVELERDUELCHALLENGEAFFIX = require('./EN/bin/TravelerDuelChallengeAffix.json');
 const ITEM = require('./EN/bin/Item.json');
 const { getHiddenHitDamageIds, getHitDamageNote: getHotfixHitDamageNote, getHitDamageSummonInfo, getHitDamageAreaEffectDetail, getHitDamageAreaEffectEntry, getHitDamageBullet, getHitDamageTags, getBuffDetail, potentialLabel } = require('./hotfix');
+const { getComboHitSources } = require('./comboSource');
 const LANG_CHARACTER = require('./EN/language/en_US/Character.json');
 const LANG_SKILL = require('./EN/language/en_US/Skill.json');
 const LANG_UITEXT = require('./EN/language/en_US/UIText.json');
@@ -949,9 +950,11 @@ function resolveParamsTooltips(params) {
         const damageTags = hitDamageId && getHitDamageTags(hitDamageId);
         const buffId = getBuffIdFromParam(param);
         const buffDetail = buffId && getBuffDetail(buffId);
+        const comboHitSources = hitDamageId && getComboHitSources(hitDamageId);
         const hitSources = [
             formatAreaEffectSource(areaEffectDetail),
             ...(bullets || []).map(formatBulletSource),
+            ...(comboHitSources || []),
         ].filter(Boolean);
         return {
             damageType: getDamageTypeFromParam(param),
