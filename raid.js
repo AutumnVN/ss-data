@@ -1,4 +1,4 @@
-const { writeFileSync } = require('fs');
+const { existsSync, readFileSync, writeFileSync } = require('fs');
 const ACTIVITY = require('./EN/bin/Activity.json');
 const JOINTDRILLAFFIX = require('./EN/bin/JointDrillAffix.json');
 const JOINTDRILLCONTROL = require('./EN/bin/JointDrillControl.json');
@@ -21,6 +21,8 @@ const { MONSTER_EPIC_TYPE, formatEffectType, formatAddAttrType, ATTR_TYPE } = re
 const { getHotfixJointDrillBuffs } = require('./hotfix');
 
 const raid = {};
+const previousRaid = existsSync('./raid.json') ? JSON.parse(readFileSync('./raid.json', 'utf8')) : {};
+const latestDrillGroupId = Math.max(...Object.values(JOINTDRILLCONTROL).map(control => control.DrillLevelGroupId).filter(id => id !== 51001));
 
 for (const drillId in JOINTDRILLCONTROL) {
     const drillLevelGroupId = JOINTDRILLCONTROL[drillId].DrillLevelGroupId;
@@ -30,6 +32,11 @@ for (const drillId in JOINTDRILLCONTROL) {
     const season = drillLevelGroupId % 51000;
 
     if (!MONSTER[drillLevels[0].BossId[0]]) continue;
+
+    if (previousRaid[drillLevelGroupId] && drillLevelGroupId !== latestDrillGroupId) {
+        raid[drillLevelGroupId] = previousRaid[drillLevelGroupId];
+        continue;
+    }
 
     const effectLevels = getJointDrillEffects(MONSTER[drillLevels[0].BossId[0]].FCId, drillLevels.length);
 

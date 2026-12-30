@@ -1,4 +1,4 @@
-const { writeFileSync } = require('fs');
+const { existsSync, readFileSync, writeFileSync } = require('fs');
 const { MONSTER_EPIC_TYPE, ATTR_TYPE, EFFECT_TYPE, formatEffectType, collectParamsFrom, resolveParam, resolveParamsTooltips } = require('./utils');
 const TRAVELERDUELBOSSLEVEL = require('./EN/bin/TravelerDuelBossLevel.json');
 const TRAVELERDUELCHALLENGEDIFFICULTY = require('./EN/bin/TravelerDuelChallengeDifficulty.json');
@@ -19,22 +19,30 @@ const LANG_MONSTERMANUAL = require('./EN/language/en_US/MonsterManual.json');
 const LANG_TRAVELERDUELCHALLENGEAFFIX = require('./EN/language/en_US/TravelerDuelChallengeAffix.json');
 
 const duel = {};
+const previousDuel = existsSync('./duel.json') ? JSON.parse(readFileSync('./duel.json', 'utf8')) : {};
+const latestDuelId = Math.max(...Object.keys(TRAVELERDUELBOSSLEVEL).map(Number));
 
 for (const id in TRAVELERDUELBOSSLEVEL) {
     if (!MONSTER[PREVIEWMONSTERGROUP[TRAVELERDUELBOSSLEVEL[id].PreviewMonsterGroupId].MonsterIds[0]] || !MONSTERMANUAL[MONSTERSKIN[MONSTER[PREVIEWMONSTERGROUP[TRAVELERDUELBOSSLEVEL[id].PreviewMonsterGroupId].MonsterIds[0]].FAId].MonsterManual]) continue;
+
+    if (previousDuel[id] && +id !== latestDuelId) {
+        duel[id] = previousDuel[id];
+        continue;
+    }
 
     const monsterId = PREVIEWMONSTERGROUP[TRAVELERDUELBOSSLEVEL[id].PreviewMonsterGroupId].MonsterIds[0];
     const monster = MONSTER[monsterId];
     const monsterManual = MONSTERMANUAL[MONSTERSKIN[monster.FAId].MonsterManual];
     const monsterValueTemplateAdjust = MONSTERVALUETEMPLETEADJUST[monster.Templete];
     const monsterValueTemplate = MONSTERVALUETEMPLETE[Object.keys(MONSTERVALUETEMPLETE).filter(key => key === `${monsterValueTemplateAdjust.TemplateId * 1000 + 1 * 10 + 1}`)[0]];
+    const control = Object.values(TRAVELERDUELCHALLENGECONTROL).find(c => c.BossLevelId === +id);
 
     duel[id] = {
-        activityId: Object.values(TRAVELERDUELCHALLENGECONTROL).filter(c => c.BossLevelId === +id)[0].Id,
+        activityId: control.Id,
         name: `[${LANG_TRAVELERDUELBOSSLEVEL[TRAVELERDUELBOSSLEVEL[id].Name]}] ${LANG_MONSTERMANUAL[monsterManual.Name]}`,
         icon: monsterManual.Icon.split('/').pop(),
         type: MONSTER_EPIC_TYPE[monster.EpicLv],
-        mechanic: Object.values(TRAVELERDUELCHALLENGECONTROL).filter(c => c.BossLevelId === +id)[0].AffixGroupIds.match(/\d+/g).map(gid => {
+        mechanic: control.AffixGroupIds.match(/\d+/g).map(gid => {
             return Object.values(TRAVELERDUELCHALLENGEAFFIX).filter(aff => aff.GroupId === +gid).map(aff => {
                 const desc = LANG_TRAVELERDUELCHALLENGEAFFIX[aff.Desc];
                 const params = collectParamsFrom(aff);

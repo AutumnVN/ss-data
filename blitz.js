@@ -1,4 +1,4 @@
-const { writeFileSync } = require('fs');
+const { existsSync, readFileSync, writeFileSync } = require('fs');
 const SCOREBOSSLEVEL = require('./EN/bin/ScoreBossLevel.json');
 const SCOREBOSSCONTROL = require('./EN/bin/ScoreBossControl.json');
 const SCOREBOSSGETCONTROL = require('./EN/bin/ScoreBossGetControl.json');
@@ -27,6 +27,8 @@ const { MONSTER_EPIC_TYPE, formatEffectType, collectParamsFrom, resolveParam } =
 const { getHotfixScoreBossBuffs } = require('./hotfix');
 
 const blitz = {};
+const previousBlitz = existsSync('./blitz.json') ? JSON.parse(readFileSync('./blitz.json', 'utf8')) : {};
+const latestSeason = Math.max(...Object.values(SCOREBOSSCONTROL).map(season => season.Id));
 
 for (const id in SCOREBOSSLEVEL) {
     const scoreBossLevel = SCOREBOSSLEVEL[id];
@@ -40,6 +42,11 @@ for (const id in SCOREBOSSLEVEL) {
     const monsterAttributeContact = MONSTERATTRIBUTECONTACT[scoreBossLevel.MonsterId];
     const monsterValueTemplateModify = Object.values(MONSTERVALUETEMPLETEMODIFY).filter(modify => modify.GroupId === monsterAttributeContact?.GroupId);
     const season = Object.values(SCOREBOSSCONTROL).find(season => season.LevelGroup.includes(+id))?.Id;
+
+    if (previousBlitz[id] && season !== latestSeason) {
+        blitz[id] = previousBlitz[id];
+        continue;
+    }
 
     blitz[id] = {
         id: scoreBossLevel.MonsterId,
