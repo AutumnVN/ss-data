@@ -20829,11 +20829,11 @@ public class AdventureActor : LogicEntity, IHitBoxContext, IDeterministicCollisi
 	{
 		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0089: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
-		if (duration <= FP.op_Implicit(0))
+		//IL_0090: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
+		if (duration <= FP.op_Implicit(0) || AdventureFXManager.IsPlayingTimeline)
 		{
 			return;
 		}
@@ -797217,6 +797217,10 @@ namespace AIScript.LevelAndGroupController.Group
 
 		private CoroutineNode _soldierLineCor;
 
+		private readonly HashSet<long> _toughnessBrokenBossIds = new HashSet<long>();
+
+		private long _showActorId;
+
 		private List<AdventureActor> actors = new List<AdventureActor>();
 
 		private Dictionary<long, ActorGrid> dicActorGrid = new Dictionary<long, ActorGrid>();
@@ -797308,6 +797312,8 @@ namespace AIScript.LevelAndGroupController.Group
 			StopCor(_generalLineCor);
 			StopCor(_soldierLineCor);
 			_currentSoldier = null;
+			_toughnessBrokenBossIds.Clear();
+			_showActorId = 0L;
 			monsters.Clear();
 			actors.Clear();
 			dicActorGrid.Clear();
@@ -797389,6 +797395,7 @@ namespace AIScript.LevelAndGroupController.Group
 		protected override void SetListenEvents()
 		{
 			InitListenEvent(GroupEventType.ToughnessBroken, active: true, OnToughnessBroken);
+			InitListenEvent(GroupEventType.ExitToughnessBroken, active: true, OnExitToughnessBroken);
 			InitListenEvent(GroupEventType.DamageToOthers, active: true, OnReciveDamage);
 			InitListenEvent(GroupEventType.ReceiveMonsterOperation, active: true, OnMonsterReport);
 		}
@@ -797420,27 +797427,45 @@ namespace AIScript.LevelAndGroupController.Group
 
 		private void OnToughnessBroken(IEvent evt)
 		{
-			if (!(evt is MonsterToughnessStateChangeEvent monsterToughnessStateChangeEvent) || (!(monsterToughnessStateChangeEvent.actor == redLeader) && !(monsterToughnessStateChangeEvent.actor == greenLeader)))
+			if (evt is MonsterToughnessStateChangeEvent monsterToughnessStateChangeEvent && (!(monsterToughnessStateChangeEvent.actor != redLeader) || !(monsterToughnessStateChangeEvent.actor != greenLeader)) && _toughnessBrokenBossIds.Add(monsterToughnessStateChangeEvent.actor.Id))
 			{
-				return;
-			}
-			MonsterAdventureActor monsterAdventureActor = ((monsterToughnessStateChangeEvent.actor == redLeader) ? greenLeader : redLeader);
-			if (!monsterAdventureActor.monsterToughnessInfo.isToughnessBroken)
-			{
-				SendMessageToMonster(monsterAdventureActor.Id, "InterruptAllSkill");
-			}
-			List<AdventureModuleController.MonsterSummonData> monsterSummonInfos = ModuleController<AdventureModuleController>.Instance.MonsterSummonInfos;
-			for (int num = monsterSummonInfos.Count - 1; num >= 0; num--)
-			{
-				if (monsterSummonInfos[num].SummonActorID == redLeader.Id || monsterSummonInfos[num].SummonActorID == greenLeader.Id)
+				if (_toughnessBrokenBossIds.Count == 1)
 				{
-					LogicEntity logicEntity = ModuleController<AdventureModuleController>.Instance.QueryEntityByID(monsterSummonInfos[num].entityID);
-					if (logicEntity != null && logicEntity is MonsterAdventureActor monsterAdventureActor2)
-					{
-						monsterAdventureActor2.DestroySelf(forceDestory: true);
-					}
+					AbortBossSkillsForToughnessBreak();
+					InterruptCurrentBranch();
+					SwitchSequence(showSeqInex);
+				}
+				else if (_showActorId == monsterToughnessStateChangeEvent.actor.Id)
+				{
+					SendMessageToMonster(monsterToughnessStateChangeEvent.actor.Id, "InterruptAllSkill");
 				}
 			}
+		}
+
+		private void OnExitToughnessBroken(IEvent evt)
+		{
+			if (evt is MonsterToughnessStateChangeEvent monsterToughnessStateChangeEvent && (!(monsterToughnessStateChangeEvent.actor != redLeader) || !(monsterToughnessStateChangeEvent.actor != greenLeader)))
+			{
+				_toughnessBrokenBossIds.Remove(monsterToughnessStateChangeEvent.actor.Id);
+			}
+		}
+
+		private void AbortBossSkillsForToughnessBreak()
+		{
+			inUltra = false;
+			_abortGeneralCast = true;
+			StopCor(_generalLineCor);
+			StopCor(_soldierLineCor);
+			_generalLineCor = null;
+			_soldierLineCor = null;
+			_generalLineDone = true;
+			_soldierLineDone = true;
+			_inGeneralCast = false;
+			SendMessageToMonster(redLeader.Id, "FinishGeneralSkill");
+			SendMessageToMonster(greenLeader.Id, "FinishGeneralSkill");
+			SendMessageToMonster(redLeader.Id, "InterruptAllSkill");
+			SendMessageToMonster(greenLeader.Id, "InterruptAllSkill");
+			DestroyAllBossSummons();
 		}
 
 		protected override void OnSequenceBranchOperateComplete(int curSeqIndex, int nextBranchIndex, bool isSeqEnd)
@@ -797451,9 +797476,12 @@ namespace AIScript.LevelAndGroupController.Group
 			}
 			if (isSeqEnd)
 			{
-				if (redLeader.monsterToughnessInfo.isToughnessBroken || greenLeader.monsterToughnessInfo.isToughnessBroken)
+				if (_toughnessBrokenBossIds.Count > 0)
 				{
-					SwitchSequence(showSeqInex);
+					if (curSeqIndex != showSeqInex)
+					{
+						SwitchSequence(showSeqInex);
+					}
 				}
 				else if (redLeader.monsterInfo.currentEnergy >= redLeader.monsterInfo.maxEnergy || greenLeader.monsterInfo.currentEnergy >= greenLeader.monsterInfo.maxEnergy)
 				{
@@ -797481,9 +797509,12 @@ namespace AIScript.LevelAndGroupController.Group
 					SwitchSequence(lastSeqIndex);
 				}
 			}
-			else if (redLeader.monsterToughnessInfo.isToughnessBroken || greenLeader.monsterToughnessInfo.isToughnessBroken)
+			else if (_toughnessBrokenBossIds.Count > 0)
 			{
-				SwitchSequence(showSeqInex);
+				if (curSeqIndex != showSeqInex)
+				{
+					SwitchSequence(showSeqInex);
+				}
 			}
 			else if (redLeader.monsterInfo.currentEnergy >= redLeader.monsterInfo.maxEnergy || greenLeader.monsterInfo.currentEnergy >= greenLeader.monsterInfo.maxEnergy)
 			{
@@ -797704,8 +797735,10 @@ namespace AIScript.LevelAndGroupController.Group
 			MonsterAdventureActor upleader = ((underleader == redLeader) ? greenLeader : redLeader);
 			SetLogicTagToggleValue(underleader, "Attack", value: true);
 			SetLogicTagToggleValue(underleader, AIScript.Monster._72001ShuangZiQi.Config.Skill_General_Finish, value: false);
+			SetLogicTagToggleValue(underleader, "Skill_General_FinishRequest", value: false);
 			SetLogicTagToggleValue(upleader, "Attack", value: false);
 			SetLogicTagToggleValue(upleader, AIScript.Monster._72001ShuangZiQi.Config.Skill_General_Finish, value: false);
+			SetLogicTagToggleValue(upleader, "Skill_General_FinishRequest", value: false);
 			if (Phase >= 3)
 			{
 				SendMessageToMonster(underleader.Id, "Skill_General");
@@ -797792,7 +797825,7 @@ namespace AIScript.LevelAndGroupController.Group
 			FP t = FP.op_Implicit(0);
 			while (!predicate() && !_abortGeneralCast)
 			{
-				if (redLeader.monsterToughnessInfo.isToughnessBroken || greenLeader.monsterToughnessInfo.isToughnessBroken)
+				if (_toughnessBrokenBossIds.Count > 0)
 				{
 					_abortGeneralCast = true;
 					break;
@@ -797874,17 +797907,48 @@ namespace AIScript.LevelAndGroupController.Group
 
 		private IEnumerator DoCast_ToughnessBrokenShow()
 		{
-			MonsterAdventureActor breakLeader = (redLeader.monsterToughnessInfo.isToughnessBroken ? redLeader : greenLeader);
-			MonsterAdventureActor unBreakLeader = (redLeader.monsterToughnessInfo.isToughnessBroken ? greenLeader : redLeader);
-			SetLogicTagToggleValue(unBreakLeader, AIScript.Monster._72001ShuangZiQi.Config.Skill_Show_Finish, value: false);
-			SendMessageToMonster(unBreakLeader.Id, "Skill_Show");
-			yield return WaitUntil(() => !breakLeader.monsterToughnessInfo.isToughnessBroken);
-			SendMessageToMonster(unBreakLeader.Id, "Skill_Show_End");
-			yield return WaitUntil(() => GetLogicTagToggleValue(unBreakLeader, AIScript.Monster._72001ShuangZiQi.Config.Skill_Show_Finish));
-			if (unBreakLeader.monsterToughnessInfo.isToughnessBroken)
+			while (_toughnessBrokenBossIds.Count > 0)
 			{
-				yield return WaitUntil(() => !unBreakLeader.monsterToughnessInfo.isToughnessBroken);
+				MonsterAdventureActor showActor = GetAvailableShowActor();
+				if (showActor == null)
+				{
+					yield return null;
+					continue;
+				}
+				_showActorId = showActor.Id;
+				SetLogicTagToggleValue(showActor, AIScript.Monster._72001ShuangZiQi.Config.Skill_Show_Finish, value: false);
+				SetLogicTagToggleValue(showActor, "Skill_Show_FinishRequest", value: false);
+				SendMessageToMonster(_showActorId, "Skill_Show");
+				yield return WaitUntil(() => _toughnessBrokenBossIds.Contains(_showActorId) || GetLogicTagToggleValue(showActor, AIScript.Monster._72001ShuangZiQi.Config.Skill_Show_Finish) || _toughnessBrokenBossIds.Count == 0);
+				if (_toughnessBrokenBossIds.Contains(_showActorId))
+				{
+					SendMessageToMonster(_showActorId, "InterruptAllSkill");
+					_showActorId = 0L;
+					yield return null;
+					continue;
+				}
+				SendMessageToMonster(_showActorId, "Skill_Show_End");
+				yield return WaitUntil(() => GetLogicTagToggleValue(showActor, AIScript.Monster._72001ShuangZiQi.Config.Skill_Show_Finish));
+				_showActorId = 0L;
+				if (_toughnessBrokenBossIds.Count > 0)
+				{
+					yield return null;
+				}
 			}
+			_showActorId = 0L;
+		}
+
+		private MonsterAdventureActor GetAvailableShowActor()
+		{
+			if (redLeader != null && !_toughnessBrokenBossIds.Contains(redLeader.Id))
+			{
+				return redLeader;
+			}
+			if (greenLeader != null && !_toughnessBrokenBossIds.Contains(greenLeader.Id))
+			{
+				return greenLeader;
+			}
+			return null;
 		}
 
 		private IEnumerator DoCast_Ultra()
@@ -889493,6 +889557,11 @@ namespace AIScript.Monster._72001ShuangZiQi
 
 		protected override void OnActionDisable()
 		{
+			ClearPendingSkillChecks();
+		}
+
+		private void ClearPendingSkillChecks()
+		{
 			check_Solider = false;
 			check_General = false;
 			check_Artillery = false;
@@ -889671,10 +889740,10 @@ namespace AIScript.Monster._72001ShuangZiQi
 
 		private void GroupMessageOperate(IEvent evt)
 		{
-			//IL_017b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0180: Unknown result type (might be due to invalid IL or missing references)
-			//IL_019a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_019f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01bf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01df: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01e4: Unknown result type (might be due to invalid IL or missing references)
 			switch ((evt as AdventureGroupControllerToMonsterMessage).operationType)
 			{
 			case "WakeUp":
@@ -889690,7 +889759,15 @@ namespace AIScript.Monster._72001ShuangZiQi
 				check_Solider = true;
 				break;
 			case "Skill_General":
-				check_General = true;
+				if (_actor is MonsterAdventureActor monsterAdventureActor && monsterAdventureActor.monsterToughnessInfo.isToughnessBroken)
+				{
+					check_General = false;
+					SetLogicTagToggleValue(_actor, Config.Skill_General_Finish, value: true);
+				}
+				else
+				{
+					check_General = true;
+				}
 				break;
 			case "Skill_Artillery":
 				check_Artillery = true;
@@ -889705,7 +889782,15 @@ namespace AIScript.Monster._72001ShuangZiQi
 				check_GanRao = true;
 				break;
 			case "Skill_Show":
-				check_Show = true;
+				if (_actor is MonsterAdventureActor monsterAdventureActor2 && monsterAdventureActor2.monsterToughnessInfo.isToughnessBroken)
+				{
+					check_Show = false;
+					SetLogicTagToggleValue(_actor, Config.Skill_Show_Finish, value: true);
+				}
+				else
+				{
+					check_Show = true;
+				}
 				break;
 			case "Skill_Artillery2":
 				check_Artillery2 = true;
@@ -889714,7 +889799,44 @@ namespace AIScript.Monster._72001ShuangZiQi
 				check_General3 = true;
 				break;
 			case "InterruptAllSkill":
+			{
+				bool num = check_General;
+				bool flag = check_Show;
+				ClearPendingSkillChecks();
+				SetLogicTagToggleValue(_actor, "Skill_General_FinishRequest", value: true);
+				SetLogicTagToggleValue(_actor, "Skill_Show_FinishRequest", value: true);
 				InterruptSkill();
+				if (num)
+				{
+					SetLogicTagToggleValue(_actor, Config.Skill_General_Finish, value: true);
+				}
+				if (flag)
+				{
+					SetLogicTagToggleValue(_actor, Config.Skill_Show_Finish, value: true);
+				}
+				break;
+			}
+			case "FinishGeneralSkill":
+				if (check_General)
+				{
+					check_General = false;
+					SetLogicTagToggleValue(_actor, Config.Skill_General_Finish, value: true);
+				}
+				else
+				{
+					SetLogicTagToggleValue(_actor, "Skill_General_FinishRequest", value: true);
+				}
+				break;
+			case "Skill_Show_End":
+				if (check_Show)
+				{
+					check_Show = false;
+					SetLogicTagToggleValue(_actor, Config.Skill_Show_Finish, value: true);
+				}
+				else
+				{
+					SetLogicTagToggleValue(_actor, "Skill_Show_FinishRequest", value: true);
+				}
 				break;
 			}
 		}
@@ -889748,6 +889870,10 @@ namespace AIScript.Monster._72001ShuangZiQi
 			}
 			check_General = false;
 			yield return WaitSkillFinish();
+			if (GetLogicTagToggleValue(_actor, "Skill_General_FinishRequest"))
+			{
+				SetLogicTagToggleValue(_actor, Config.Skill_General_Finish, value: true);
+			}
 		}
 
 		private bool Check_Artillery()
@@ -889808,6 +889934,10 @@ namespace AIScript.Monster._72001ShuangZiQi
 			GotoCastSkill(Skill_Show);
 			check_Show = false;
 			yield return WaitSkillFinish();
+			if (GetLogicTagToggleValue(_actor, "Skill_Show_FinishRequest"))
+			{
+				SetLogicTagToggleValue(_actor, Config.Skill_Show_Finish, value: true);
+			}
 		}
 
 		private bool Check_Artillery2()
@@ -890438,6 +890568,10 @@ namespace AIScript.Monster._72001ShuangZiQi
 		public static int bollSpawnEvt = CommonHelper.StringToHash("bollSpawnEvt");
 
 		public static int ranseEvt = CommonHelper.StringToHash("ranseEvt");
+
+		public const string Skill_General_FinishRequest = "Skill_General_FinishRequest";
+
+		public const string Skill_Show_FinishRequest = "Skill_Show_FinishRequest";
 
 		public static string Skill_Solider_Finish = "Skill_Solider_Finish";
 
@@ -891614,21 +891748,18 @@ namespace AIScript.Monster._72001ShuangZiQi
 
 		private int SummonSoldierID_AnotherColor;
 
-		private bool _finishRequested;
-
 		private bool IsLv6SkillEnd;
 
 		protected override void OnSkillEnable()
 		{
 			//IL_0017: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0021: Expected O, but got Unknown
-			//IL_006b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0070: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0069: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0083: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0088: Unknown result type (might be due to invalid IL or missing references)
 			base.OnSkillEnable();
 			ModuleController<AdventureModuleController>.Instance.AddEventListener("GROUPCONTROLLER_TO_MONSTER_MESSAGE", new EventDelegate(OnGroupControllerMessage));
-			_finishRequested = false;
 			IsLv6SkillEnd = false;
 			isRed = GetLogicTagToggleValue(_actor, "Red");
 			isAtk = GetLogicTagToggleValue(_actor, "Attack");
@@ -891677,7 +891808,7 @@ namespace AIScript.Monster._72001ShuangZiQi
 			{
 				StartCor(Lv6BallSummonaAndBlast());
 			}
-			while (!_finishRequested)
+			while (!GetLogicTagToggleValue(_actor, "Skill_General_FinishRequest"))
 			{
 				yield return null;
 			}
@@ -891693,23 +891824,17 @@ namespace AIScript.Monster._72001ShuangZiQi
 			{
 				return;
 			}
-			switch (adventureGroupControllerToMonsterMessage.operationType)
+			string operationType = adventureGroupControllerToMonsterMessage.operationType;
+			if (!(operationType == "DoSummonGeneral"))
 			{
-			case "DoSummonGeneral":
-				if (isAtk)
-				{
-					SummonGeneral();
-				}
-				break;
-			case "DoSummonSoldier":
-				if (!isAtk)
+				if (operationType == "DoSummonSoldier" && !isAtk)
 				{
 					SummonSoldier();
 				}
-				break;
-			case "FinishGeneralSkill":
-				_finishRequested = true;
-				break;
+			}
+			else if (isAtk)
+			{
+				SummonGeneral();
 			}
 		}
 
@@ -892918,23 +893043,14 @@ namespace AIScript.Monster._72001ShuangZiQi
 	}
 	public class Skill_Show : SkillSimpleBase
 	{
-		private bool finish;
-
 		protected override void OnSkillEnable()
 		{
-			//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0027: Expected O, but got Unknown
 			base.OnSkillEnable();
-			ModuleController<AdventureModuleController>.Instance?.AddEventListener("GROUPCONTROLLER_TO_MONSTER_MESSAGE", new EventDelegate(GroupMessageOperate));
-			finish = false;
 		}
 
 		protected override void OnSkillDisable()
 		{
-			//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0027: Expected O, but got Unknown
 			base.OnSkillDisable();
-			ModuleController<AdventureModuleController>.Instance?.RemoveEventListener("GROUPCONTROLLER_TO_MONSTER_MESSAGE", new EventDelegate(GroupMessageOperate));
 			SetLogicTagToggleValue(_actor, Config.Skill_Show_Finish, value: true);
 		}
 
@@ -892951,21 +893067,13 @@ namespace AIScript.Monster._72001ShuangZiQi
 				AttackLink = skill_Show.PlayLinkEffect("skill06_link", useCustomSource: false, null, default(TSVector2), default(FP), target);
 			}
 			yield return WaitCombo(ComboAttackType.isAnticipationEnd);
-			yield return WaitUntil(() => finish);
+			yield return WaitUntil(() => GetLogicTagToggleValue(_actor, "Skill_Show_FinishRequest"));
 			CancelAttack();
 			if (AttackLink != 0L)
 			{
 				StopEffect(AttackLink);
 			}
 			yield return WaitCombo(ComboAttackType.isComboFinish);
-		}
-
-		private void GroupMessageOperate(IEvent evt)
-		{
-			if (evt is AdventureGroupControllerToMonsterMessage adventureGroupControllerToMonsterMessage && adventureGroupControllerToMonsterMessage.monsterId == _actor.Id && adventureGroupControllerToMonsterMessage.operationType.Equals("Skill_Show_End"))
-			{
-				finish = true;
-			}
 		}
 	}
 	public class Skill_Solider : SkillSimpleBase
@@ -944032,7 +944140,7 @@ namespace AIScript.Monster._50541ChuShi
 
 		private readonly string bossTagId_PincerAttack = "100029";
 
-		private readonly int triggerTimes_UltraDamage_PincerAttack = 5;
+		private readonly int triggerTimes_UltraDamage_PincerAttack = 1;
 
 		private readonly List<int> markBuffIdList_PincerAttack = new List<int> { 631031010, 631031020, 631031030 };
 
@@ -948408,55 +948516,55 @@ namespace AIScript.Monster._50541ChuShi
 
 		protected override void OnSkillEnable()
 		{
-			//IL_0106: Unknown result type (might be due to invalid IL or missing references)
-			//IL_010b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0112: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0117: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0120: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0126: Unknown result type (might be due to invalid IL or missing references)
-			//IL_012b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_012d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0132: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0134: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0139: Unknown result type (might be due to invalid IL or missing references)
-			//IL_013c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0142: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0145: Unknown result type (might be due to invalid IL or missing references)
-			//IL_014b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_014c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_014d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0116: Unknown result type (might be due to invalid IL or missing references)
+			//IL_011b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0124: Unknown result type (might be due to invalid IL or missing references)
+			//IL_012a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_012f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0131: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0136: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0138: Unknown result type (might be due to invalid IL or missing references)
+			//IL_013d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0140: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0146: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0149: Unknown result type (might be due to invalid IL or missing references)
+			//IL_014f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0150: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0156: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0157: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0167: Unknown result type (might be due to invalid IL or missing references)
-			//IL_016d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0170: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0176: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0151: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0154: Unknown result type (might be due to invalid IL or missing references)
+			//IL_015a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_015b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_016b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0171: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0174: Unknown result type (might be due to invalid IL or missing references)
 			//IL_017a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0180: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0185: Unknown result type (might be due to invalid IL or missing references)
-			//IL_018b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_018e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0194: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0197: Unknown result type (might be due to invalid IL or missing references)
-			//IL_019d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01a0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01a6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01a9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01af: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01b2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01b8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01bb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01c1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01c4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ca: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01cd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01d3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01da: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01e0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_017e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0184: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0189: Unknown result type (might be due to invalid IL or missing references)
+			//IL_018f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0192: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0198: Unknown result type (might be due to invalid IL or missing references)
+			//IL_019b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01aa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ad: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01bc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01bf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ce: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01de: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01e4: Unknown result type (might be due to invalid IL or missing references)
 			SetLogicTagToggleValue(_actor, "IsCallBack", value: false);
 			SetSearchedImmunityDisable();
-			SetCloseBlockEnable();
+			_actor.EnableDefense();
 			ShowBlood(isShow: true);
 			if (_actor.dataID == GetTeammateIdByIndex(1))
 			{
@@ -948504,6 +948612,7 @@ namespace AIScript.Monster._50541ChuShi
 		{
 			StopEffect(AttackFXID);
 			StopEffect(JitterFXID);
+			_actor?.DisableDefense();
 		}
 
 		protected override IEnumerator DoMainLogic()
@@ -1100946,7 +1101055,7 @@ namespace AIScript.Monster._FanRong_Water._10012FanRongZhiShiTi
 
 		private readonly int Skill_Linger = 1001205;
 
-		private static readonly int Stage2RequireLevel = 2;
+		private static readonly int Stage2RequireLevel = 15;
 
 		private int BossStage;
 
